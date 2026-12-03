@@ -143,6 +143,7 @@ GitHub Pages が、このリポジトリの main の枝の最上位のフォル�
 - `js/app.js`、`js/storage.js`：画面の処理と、設定の保存
 - `sw.js`：オフラインのためのサービスワーカー
 - `video/magikaruta-rules.mp4`：ルール紹介の映像
+- `docs/ja-text.md`：画面に出る日本語の文言の一覧（校閲用。どの場面でどう使っているかの説明つき）
 - `tools/stamp_version.mjs`：バージョンの数字を読み込みの URL などに書き込むスクリプト
 - `test/core.test.js`、`test/history.test.js`、`test/i18n.test.js`：検査（`history.test.js` は読まれた札の履歴の組み立て、`i18n.test.js` は辞書と言語の決め方）
 
