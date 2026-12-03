@@ -6,7 +6,7 @@
    - 文字は墨。見出しと数字は明朝（しっぽり明朝 B1）、操作の文字は角ゴシック（Zen 角ゴシック New）。
    - 「読む」のボタンは取り札の形にし、縁を常磐色（取り札の裏の緑）にした。
    - 最後の音の色は朱。札の光り方の色はこのファイルの .read-glow で、光る長さは config.js の GLOW で決める。
-   暗い画面では、地を墨、文字を生成りにする。
+   端末が暗い表示の設定でも、配色は和紙の明るい地のまま変えない（v0.9.0。スマートフォンでも PC と同じ見た目にするため）。
    ========================== */
 
 :root {
@@ -26,30 +26,6 @@
   --mincho: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
   --gothic: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #171512;
-    --paper-2: #221f1a;
-    --card: #26221d;
-    --ink: #ede5d4;
-    --ink-soft: #b0a693;
-    --line: #3d362d;
-    --shu: #ec5a3e;
-    --shu-soft: #4a2219;
-    --tokiwa: #4a9d70;
-    --tokiwa-soft: #1f3328;
-    --gold: #c9a45a;
-    --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 12px 26px -14px rgba(0,0,0,.8), 0 2px 4px rgba(0,0,0,.4);
-    --fiber-opacity: .18;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #171512; --paper-2: #221f1a; --card: #26221d; --ink: #ede5d4; --ink-soft: #b0a693;
-  --line: #3d362d; --shu: #ec5a3e; --shu-soft: #4a2219; --tokiwa: #4a9d70; --tokiwa-soft: #1f3328;
-  --gold: #c9a45a; --fiber-opacity: .18; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -76,9 +52,6 @@ body::before {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .47 0 0 0 0 .32 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
   mix-blend-mode: multiply;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body::before { mix-blend-mode: screen; }
 }
 
 button, input, select { font: inherit; color: inherit; }
