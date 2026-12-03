@@ -137,7 +137,9 @@ button:disabled { opacity: .45; }
 }
 
 .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+/* 見出し（印と題名）は右のボタンの残りの幅に収める。右のボタンは縮めない（v0.10.0）。
+   以前は題名が折り返さずにはみ出し、Pixel 7（幅412ピクセル）で「読み上げ」が「遊び方」のボタンに重なった。 */
+.brand { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0; }
 .seal {
   flex: none;
   width: 34px; height: 34px;
@@ -151,9 +153,11 @@ button:disabled { opacity: .45; }
   transform: rotate(-4deg);
   box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--shu);
 }
-.brand-name { font-family: var(--mincho); font-weight: 800; font-size: 1.25rem; letter-spacing: .06em; white-space: nowrap; }
-.brand-sub { margin-left: .5em; font-family: var(--gothic); font-weight: 500; font-size: .8rem; color: var(--ink-soft); letter-spacing: .2em; }
-.top-actions { display: flex; gap: 8px; }
+/* 題名と添え字（「読み上げ」）は、同じ行に収まらなければ添え字が次の行へ折り返す。どちらも語の途中では折り返さない。 */
+.brand-name { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .5em; min-width: 0; font-family: var(--mincho); font-weight: 800; font-size: 1.25rem; line-height: 1.25; letter-spacing: .06em; }
+.brand-name > span { white-space: nowrap; }
+.brand-sub { font-family: var(--gothic); font-weight: 500; font-size: .8rem; color: var(--ink-soft); letter-spacing: .2em; }
+.top-actions { display: flex; gap: 8px; flex: none; }
 .top-actions .btn-ghost { padding: .4em .8em; min-height: 40px; font-size: .9rem; white-space: nowrap; }
 /* 幅の狭い電話では「読み上げ」の添え字を外し、右上のボタンが折り返さないようにする。 */
 @media (max-width: 400px) { .brand-sub { display: none; } }
