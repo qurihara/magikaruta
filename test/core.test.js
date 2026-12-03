@@ -3,11 +3,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   makeRng, shuffle, normalizePublicSettings, ruleOf, buildDeck, buildReadingOrder,
-  buildToneTimeline, readDurationSec, toneDurationSec, ctxToPerf, glowSpecFor,
+  buildToneTimeline, readDurationSec, toneDurationSec, ctxToPerf, glowSpecFor, drawPrepGapSec,
   kindLabel, cardFace, formatT, speedWord, clampNumber,
 } from "../js/core.js";
 import {
-  REVEAL_HOLD_MS, T_LEVELS, DEFAULT_PUBLIC_SETTINGS, RULES, RULE_KEYS, KIND_DEFS, GLOW, AUDIO, APP_VERSION,
+  REVEAL_HOLD_MS, T_LEVELS, DEFAULT_PUBLIC_SETTINGS, RULES, RULE_KEYS, KIND_DEFS, GLOW, AUDIO, APP_VERSION, CUE_SILENCE_SEC,
 } from "../js/config.js";
 
 test("版の数字は x.y.z の形", () => {
@@ -113,6 +113,16 @@ test("5水準のどの t でも、音の間隔が t に一致し、音どうし�
       assert.ok(tones[i - 1].at + tones[i - 1].durationSec < tones[i].at, `t=${t} で音が重なる`);
     }
   }
+});
+
+test("準備音から最初の電子音までの間は、準備音の長さに 1.2〜2.0 秒の無音を足した範囲で、読みごとにばらつく", () => {
+  assert.equal(drawPrepGapSec(() => 0), Math.round((AUDIO.prepDurationSec + CUE_SILENCE_SEC.min) * 1000) / 1000);
+  const rng = makeRng(7);
+  const xs = Array.from({ length: 2000 }, () => drawPrepGapSec(rng));
+  const lo = AUDIO.prepDurationSec + CUE_SILENCE_SEC.min, hi = AUDIO.prepDurationSec + CUE_SILENCE_SEC.max;
+  for (const x of xs) assert.ok(x >= lo - 1e-9 && x <= hi + 1e-9, x);
+  assert.ok(Math.min(...xs) < lo + 0.05 && Math.max(...xs) > hi - 0.05);
+  assert.ok(new Set(xs).size > 500);
 });
 
 test("読みの長さ", () => {

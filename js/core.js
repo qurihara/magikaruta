@@ -6,9 +6,9 @@
 // ==========================
 
 import {
-  DEFAULT_PUBLIC_SETTINGS, RULES, RULE_KEYS, T_LEVELS, AUDIO, GLOW, KIND_DEFS,
-} from "./config.js?v=0.10.0";
-import { translate } from "./i18n.js?v=0.10.0";
+  DEFAULT_PUBLIC_SETTINGS, RULES, RULE_KEYS, T_LEVELS, AUDIO, GLOW, KIND_DEFS, CUE_SILENCE_SEC,
+} from "./config.js?v=0.11.0";
+import { translate } from "./i18n.js?v=0.11.0";
 
 // --------------------------
 // 乱数
@@ -215,6 +215,13 @@ export function buildToneTimeline({ startCtx, count, tSec, prepGapSec }) {
     });
   }
   return events;
+}
+
+// 準備音の鳴り始めから最初の電子音の鳴り始めまでの間（秒）を、読みごとに無作為に決める。
+// 準備音の長さに、CUE_SILENCE_SEC の範囲から一様に選んだ無音の長さを足す。ミリ秒の単位に丸める。
+export function drawPrepGapSec(rng = Math.random) {
+  const silence = CUE_SILENCE_SEC.min + rng() * (CUE_SILENCE_SEC.max - CUE_SILENCE_SEC.min);
+  return Math.round((AUDIO.prepDurationSec + silence) * 1000) / 1000;
 }
 
 // 1回の読みが鳴り終わるまでの長さ（秒、準備音の鳴り始めから最後の音の鳴り終わりまで）。

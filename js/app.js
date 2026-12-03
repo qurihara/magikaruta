@@ -10,20 +10,20 @@
 // ==========================
 
 import {
-  APP_VERSION, T_LEVELS, RULES, PREP_GAP_SEC, AFTER_READ_SEC, REVEAL_HOLD_MS, REVEAL_SHOW_MS, KIND_DEFS,
+  APP_VERSION, T_LEVELS, RULES, AFTER_READ_SEC, REVEAL_HOLD_MS, REVEAL_SHOW_MS, KIND_DEFS,
   DEFAULT_PUBLIC_SETTINGS,
-} from "./config.js?v=0.10.0";
+} from "./config.js?v=0.11.0";
 import {
-  normalizePublicSettings, ruleOf, ruleName, ruleSummary, buildReadingOrder, glowSpecFor, ctxToPerf, formatT, speedWord,
+  normalizePublicSettings, ruleOf, ruleName, ruleSummary, buildReadingOrder, drawPrepGapSec, glowSpecFor, ctxToPerf, formatT, speedWord,
   kindLabel, cardFace, cardLabel, buildHistoryView,
-} from "./core.js?v=0.10.0";
-import { translate, resolveLang, normalizeLang } from "./i18n.js?v=0.10.0";
-import { unlockAudio, audioState, setVolume, scheduleRead, stopAll, playSoundCheck } from "./audio.js?v=0.10.0";
-import { createFlasher } from "./flash.js?v=0.10.0";
-import * as store from "./storage.js?v=0.10.0";
+} from "./core.js?v=0.11.0";
+import { translate, resolveLang, normalizeLang } from "./i18n.js?v=0.11.0";
+import { unlockAudio, audioState, setVolume, scheduleRead, stopAll, playSoundCheck } from "./audio.js?v=0.11.0";
+import { createFlasher } from "./flash.js?v=0.11.0";
+import * as store from "./storage.js?v=0.11.0";
 import {
   $, openDialog, closeDialog, wireDialogs, anyDialogOpen, setupHold, keepScreenOn, registerOffline, isTouch, isApple,
-} from "./ui.js?v=0.10.0";
+} from "./ui.js?v=0.11.0";
 
 // --------------------------
 // 状態（ゲームは保存しない。設定だけを保存する）
@@ -92,7 +92,7 @@ async function readOnce() {
   const rule = ruleOf(game.rule);
   const card = game.order[game.reads.length];
   setVolume(VOLUME);
-  const sched = scheduleRead({ count: card.value, kind: card.kind, tSec: settings.tSec, prepGapSec: PREP_GAP_SEC });
+  const sched = scheduleRead({ count: card.value, kind: card.kind, tSec: settings.tSec, prepGapSec: drawPrepGapSec() });
   game.reads.push({ value: card.value, kind: card.kind });
   // いま読む札は、次を読むか答えを見るまで履歴に載せない。1つ前の読みは、ここで履歴に載る。
   game.lastShown = false;
