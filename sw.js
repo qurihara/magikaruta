@@ -10,7 +10,7 @@
 // 保存領域の名前。同じ unryu.org の下で動く元のアプリ（https://unryu.org/magikaruta-reader/ ）の保存領域
 // （名前は majikaruta-reader- で始まる）と同じ保存の場所を共有するので、重ならない名前にする（v0.8.0）。
 // バージョンの数字は tools/stamp_version.mjs が js/config.js の APP_VERSION から書き込む。
-const CACHE = "magikaruta-v0.16.0";
+const CACHE = "magikaruta-v0.17.0";
 const FILES = [
   "./",
   "index.html",

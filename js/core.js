@@ -7,8 +7,8 @@
 
 import {
   DEFAULT_PUBLIC_SETTINGS, RULES, RULE_KEYS, T_LEVELS, AUDIO, GLOW, KIND_DEFS, CUE_SILENCE_SEC,
-} from "./config.js?v=0.16.0";
-import { translate } from "./i18n.js?v=0.16.0";
+} from "./config.js?v=0.17.0";
+import { translate } from "./i18n.js?v=0.17.0";
 
 // --------------------------
 // 乱数

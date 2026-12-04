@@ -317,16 +317,8 @@ button:disabled { opacity: .45; }
 .read-sub { font-size: .95rem; color: var(--ink-soft); letter-spacing: .1em; }
 .read-card.is-reading { opacity: 1; }
 .read-card.is-reading .read-label { font-size: clamp(2rem, 10vw, 3rem); color: var(--ink-soft); }
-.read-card.is-reading::after {
-  content: "";
-  position: absolute;
-  inset: 22px;
-  border-radius: 8px;
-  border: 2px solid var(--shu);
-  opacity: .0;
-  animation: ripple 1.4s ease-out infinite;
-}
-@keyframes ripple { 0% { opacity: .55; transform: scale(.96); } 100% { opacity: 0; transform: scale(1.02); } }
+/* 読んでいる最中に、赤い枠線を広げて消す動き（ripple）を繰り返していたが、v0.17.0 で外した。
+   この札は電子音と同じ時刻に光り、耳が聞こえにくい人に音を伝える（聴覚保障）。それ以外の動きがあると、音に合わせた光が分かりにくくなる。 */
 .read-card.is-done { box-shadow: inset 0 0 0 9px var(--shu), inset 0 0 0 11px var(--card), var(--shadow); }
 .read-card.is-done .read-label { font-size: clamp(2.2rem, 11vw, 3.4rem); letter-spacing: .06em; }
 
@@ -485,7 +477,7 @@ input[type="range"] { accent-color: var(--tokiwa); }
 .speed-legend { padding-left: 1.4em; }
 
 @media (prefers-reduced-motion: reduce) {
-  .slots i.now, .read-card.is-reading::after, .hist-seq-list.is-reading .hist-pending { animation: none; }
+  .slots i.now, .hist-seq-list.is-reading .hist-pending { animation: none; }
 }
 
 /* 横長の画面（PC など）では、札とボタンの比率を少し落ち着かせる。 */
