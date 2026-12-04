@@ -125,6 +125,12 @@ test("準備音から最初の電子音までの間は、準備音の長さに 1
   assert.ok(new Set(xs).size > 500);
 });
 
+test("準備音の全体の長さは、分散和音の音の並びから計算した長さと一致する", () => {
+  const c = AUDIO.cue;
+  assert.ok(Math.abs(AUDIO.prepDurationSec - (c.stepSec * (c.notesHz.length - 1) + c.noteSec)) < 1e-9);
+  assert.ok(!c.notesHz.includes(AUDIO.toneHz), "準備音に数える電子音と同じ高さを使わない");
+});
+
 test("読みの長さ", () => {
   assert.ok(Math.abs(readDurationSec({ count: 12, tSec: 0.4, prepGapSec: 1 }) - (1 + 11 * 0.4 + AUDIO.lastDurationSec)) < 1e-9);
 });

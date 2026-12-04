@@ -6,7 +6,7 @@
 // このファイルはブラウザと node --test の両方から読み込むので、DOM に触れない。
 // ==========================
 
-export const APP_VERSION = "0.12.0";
+export const APP_VERSION = "0.13.0";
 
 // --------------------------
 // 電子音の間隔 t
@@ -68,8 +68,17 @@ export const DEFAULT_PUBLIC_SETTINGS = {
 // 電子音の高さと長さ。
 export const AUDIO = {
   toneHz: 880,             // 通常の音（「ピン」）
-  prepHz: 523.25,          // 準備音（ド。三角波で柔らかくする）
-  prepDurationSec: 0.22,   // 準備音の長さ
+  // 準備音（開始音）。ド・ミ・ソを素早く上がる分散和音「ポロロン」（v0.13.0。それまではドの1音だった）。
+  // 数える電子音（880 Hz の正弦波の短い音）と聞き分けやすいように、三角波の柔らかい音色で、各音に余韻を残す。
+  // 栗原さんが試聴のページ（docs/cue-candidates.html）の候補 M2 から選んだ。
+  cue: {
+    notesHz: [523.25, 659.25, 783.99], // ド、ミ、ソ
+    stepSec: 0.07,                     // 隣り合う音の鳴り始めの間
+    noteSec: 0.45,                     // 1つの音が消えるまでの長さ
+    wave: "triangle",
+    gain: 0.75,
+  },
+  prepDurationSec: 0.59,   // 準備音の全体の長さ（最初の音の鳴り始めから最後の音が消えるまで）。0.07 × 2 + 0.45
   maxToneDurationSec: 0.08,// 通常の音の長さの上限。実際の長さは min(t/2, この値)
   lastDurationSec: 0.22,   // 最後の音の長さ。色を聞き分けやすいように通常の音より長くする
   attackSec: 0.005,        // 立ち上がりの傾斜（クリック音を避ける）
@@ -92,7 +101,7 @@ export const KIND_DEFS = [
 // 音に合わせて「読む」の札をほのかに光らせる長さ（秒）。色は css/style.css の .read-glow で決める。
 export const GLOW = {
   maxToneFlashSec: 0.1,   // 通常の音の点滅の長さの上限。実際の長さは min(t/2, この値)
-  prepFlashSec: 0.15,
+  prepFlashSec: 0.3,      // 準備音（「ポロロン」）に合わせて「読む」の札を光らせる長さ
   lastFlashSec: 0.35,
 };
 

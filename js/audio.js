@@ -5,8 +5,8 @@
 // setTimeout では鳴らさないので、端末が忙しくても音の間隔はずれない。
 // ==========================
 
-import { AUDIO, KIND_DEFS } from "./config.js?v=0.12.0";
-import { buildToneTimeline } from "./core.js?v=0.12.0";
+import { AUDIO, KIND_DEFS } from "./config.js?v=0.13.0";
+import { buildToneTimeline } from "./core.js?v=0.13.0";
 
 let ctx = null;
 let master = null;
@@ -62,7 +62,8 @@ export function setVolume(v) {
 }
 
 // 1つの音を時刻 when に予約する。
-function scheduleTone(c, { when, durationSec, hz, wave = "sine", gainScale = 1, decay = false }) {
+// decay が真のときは鐘のように減衰させる。decayTo は減衰の行き着く先の音量の割合で、小さいほど余韻が消え切る。
+function scheduleTone(c, { when, durationSec, hz, wave = "sine", gainScale = 1, decay = false, decayTo = 0.25 }) {
   const osc = c.createOscillator();
   const env = c.createGain();
   osc.type = wave;
@@ -73,7 +74,7 @@ function scheduleTone(c, { when, durationSec, hz, wave = "sine", gainScale = 1, 
   env.gain.linearRampToValueAtTime(gainScale, when + attack);
   if (decay) {
     // 準備音は鐘のように減衰させ、通常の音と聞き分けやすくする。
-    env.gain.exponentialRampToValueAtTime(Math.max(0.001, gainScale * 0.25), when + durationSec - release);
+    env.gain.exponentialRampToValueAtTime(Math.max(0.001, gainScale * decayTo), when + durationSec - release);
   } else {
     env.gain.setValueAtTime(gainScale, when + durationSec - release);
   }
@@ -86,10 +87,18 @@ function scheduleTone(c, { when, durationSec, hz, wave = "sine", gainScale = 1, 
   osc.onended = () => { live = live.filter((o) => o !== osc); };
 }
 
+// 準備音（開始音）の分散和音を、時刻 when から予約する（v0.13.0）。
+function scheduleCue(c, when) {
+  const cue = AUDIO.cue;
+  cue.notesHz.forEach((hz, i) => {
+    scheduleTone(c, { when: when + i * cue.stepSec, durationSec: cue.noteSec, hz, wave: cue.wave, gainScale: cue.gain, decay: true, decayTo: 0.002 });
+  });
+}
+
 // 1つの出来事（準備音、通常の音、最後の音）を鳴らす。
 function playEvent(c, e, kind) {
   if (e.role === "prep") {
-    scheduleTone(c, { when: e.at, durationSec: e.durationSec, hz: AUDIO.prepHz, wave: "triangle", gainScale: 0.9, decay: true });
+    scheduleCue(c, e.at);
   } else if (e.role === "tone") {
     scheduleTone(c, { when: e.at, durationSec: e.durationSec, hz: AUDIO.toneHz });
   } else {
@@ -133,8 +142,8 @@ export function playSoundCheck(kinds) {
   const ctxNow = c.currentTime;
   const marks = [];
   let at = ctxNow + 0.1;
-  scheduleTone(c, { when: at, durationSec: AUDIO.prepDurationSec, hz: AUDIO.prepHz, wave: "triangle", gainScale: 0.9, decay: true });
-  at += 0.7;
+  scheduleCue(c, at);
+  at += AUDIO.prepDurationSec + 0.5;
   for (let k = 0; k < kinds; k++) {
     scheduleTone(c, { when: at, durationSec: 0.08, hz: AUDIO.toneHz });
     scheduleTone(c, { when: at + 0.4, durationSec: 0.08, hz: AUDIO.toneHz });
