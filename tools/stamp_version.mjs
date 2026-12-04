@@ -28,10 +28,12 @@ const targets = [
   ["package.json", (s) => s.replace(/"version": "[^"]*"/, `"version": "${V}"`)],
 ];
 // js/ の下の import 文と import() の中の './名前.js'。
+// あわせて、辞書の中の映像へのリンク（video/名前.mp4）にも付ける（v0.16.0。映像を作り直したときに古い映像が出ないようにする）。
 for (const name of fs.readdirSync(path.join(root, "js"))) {
   if (!name.endsWith(".js")) continue;
-  targets.push([path.join("js", name), (s) => s.replace(/(["'])(\.\/[\w-]+\.js)(\?v=[^"']*)?\1/g,
-    (_, q, f) => `${q}${f}?v=${V}${q}`)]);
+  targets.push([path.join("js", name), (s) => s
+    .replace(/(["'])(\.\/[\w-]+\.js)(\?v=[^"']*)?\1/g, (_, q, f) => `${q}${f}?v=${V}${q}`)
+    .replace(/(video\/[\w-]+\.mp4)(\?v=[0-9.]+)?/g, (_, f) => `${f}?v=${V}`)]);
 }
 
 let stale = 0;
