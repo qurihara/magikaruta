@@ -203,14 +203,14 @@ const JA = {
 
 const EN = {
   // Page
-  "meta.title": "MagiKaruta Reader",
-  "meta.description": "A reader app for MagiKaruta. Beeps tell you the number on the card, and a higher last beep marks the end of each reading.",
+  "meta.title": "MagiKaruta",
+  "meta.description": "MagiKaruta: a competitive karuta-style game you can play with playing cards.",
   "lang.group": "Language",
 
   // Start screen
-  "splash.kicker": "Strip the words, keep the strategy.",
+  "splash.kicker": "A competitive karuta-style game with playing cards",
   "app.name": "MagiKaruta",
-  "splash.lead": "The app reads the cards for you with beeps. The number of beeps is the number on the card, and only the last beep is higher.",
+  "splash.lead": "Count the beeps and grab the card with that number, fast.",
   "splash.start": "Start",
 
   // Top bar and the rules-and-speed plate

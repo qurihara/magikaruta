@@ -12,18 +12,18 @@
 import {
   APP_VERSION, T_LEVELS, RULES, AFTER_READ_SEC, REVEAL_HOLD_MS, REVEAL_SHOW_MS, KIND_DEFS,
   DEFAULT_PUBLIC_SETTINGS,
-} from "./config.js?v=0.13.0";
+} from "./config.js?v=0.14.0";
 import {
   normalizePublicSettings, ruleOf, ruleName, ruleSummary, buildReadingOrder, drawPrepGapSec, glowSpecFor, ctxToPerf, formatT, speedWord,
   kindLabel, cardFace, cardLabel, buildHistoryView,
-} from "./core.js?v=0.13.0";
-import { translate, resolveLang, normalizeLang } from "./i18n.js?v=0.13.0";
-import { unlockAudio, audioState, setVolume, scheduleRead, stopAll, playSoundCheck } from "./audio.js?v=0.13.0";
-import { createFlasher } from "./flash.js?v=0.13.0";
-import * as store from "./storage.js?v=0.13.0";
+} from "./core.js?v=0.14.0";
+import { translate, resolveLang, normalizeLang } from "./i18n.js?v=0.14.0";
+import { unlockAudio, audioState, setVolume, scheduleRead, stopAll, playSoundCheck } from "./audio.js?v=0.14.0";
+import { createFlasher } from "./flash.js?v=0.14.0";
+import * as store from "./storage.js?v=0.14.0";
 import {
   $, openDialog, closeDialog, wireDialogs, anyDialogOpen, setupHold, keepScreenOn, registerOffline, isApple,
-} from "./ui.js?v=0.13.0";
+} from "./ui.js?v=0.14.0";
 
 // --------------------------
 // 状態（ゲームは保存しない。設定だけを保存する）
