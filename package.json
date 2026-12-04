@@ -1,6 +1,6 @@
 {
   "name": "magikaruta",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "private": true,
   "description": "まじかるたの読み上げアプリ（MagiKaruta Reader）。依存するパッケージは無く、ビルド工程も無い。バージョンの数字の正本は js/config.js の APP_VERSION で、tools/stamp_version.mjs が読み込みの URL と sw.js と package.json に書き込む。",
   "type": "module",
