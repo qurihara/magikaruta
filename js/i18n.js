@@ -57,18 +57,15 @@ export function translate(lang, key, params = {}) {
 
 const JA = {
   // ページ
-  "meta.title": "まじかるた 読み上げ",
-  "meta.description": "まじかるたの読み上げアプリ。電子音の回数で札の値を、最後の高い音で読みの終わりを伝えます。",
+  "meta.title": "まじかるた",
+  "meta.description": "トランプで遊べる競技かるた風ゲーム、まじかるたのアプリ。",
   "lang.group": "言語",
 
   // 最初の画面
-  "splash.kicker": "ことばを外し、戦略を残す",
+  "splash.kicker": "トランプで遊べる競技かるた風ゲーム",
   "app.name": "まじかるた",
-  "app.sub": "読み上げ",
-  "splash.lead": "読み手の代わりに電子音を鳴らします。鳴った回数が読まれた札の値で、最後の1回だけ高い音です。",
+  "splash.lead": "電子音の鳴る回数を数えて、その数字の札を早く取りましょう。",
   "splash.start": "はじめる",
-  "splash.silent.html": "<strong>iPhone・iPad</strong>：本体の消音スイッチ（着信／消音）を切り、音量ボタンで音量を上げてください。消音のままだと電子音が鳴らないことがあります。",
-  "splash.wake": "画面が消えないようにします（対応していない端末では、画面の自動消灯の設定を長めにしてください）。",
 
   // 本体の画面の上部と、ルールと速さの札
   "top.rules": "遊び方",
@@ -213,11 +210,8 @@ const EN = {
   // Start screen
   "splash.kicker": "Strip the words, keep the strategy.",
   "app.name": "MagiKaruta",
-  "app.sub": "Reader",
   "splash.lead": "The app reads the cards for you with beeps. The number of beeps is the number on the card, and only the last beep is higher.",
   "splash.start": "Start",
-  "splash.silent.html": "<strong>iPhone / iPad</strong>: turn off the silent switch (Ring/Silent) and turn up the volume with the volume buttons. In silent mode, the beeps may not play.",
-  "splash.wake": "The screen will stay on while you play. (If your device doesn't support this, set a longer auto-lock time.)",
 
   // Top bar and the rules-and-speed plate
   "top.rules": "How to play",

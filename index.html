@@ -9,12 +9,12 @@
 <!-- 画面の文言は js/i18n.js の辞書にあり、app.js が data-i18n（textContent）、data-i18n-html（HTML）、
      data-i18n-attr（「属性:鍵」を「;」で区切る）の印を見て差し替える。差し替えるまでは画面を隠す（i18n-pending）。
      title と description だけは、JavaScript を動かさないリンクの下見のために、日本語と英語を並べた固定の文も書いておく。 -->
-<meta name="description" content="まじかるたの読み上げアプリ / MagiKaruta Reader: beeps tell you the number on the card." data-i18n-attr="content:meta.description">
-<title data-i18n="meta.title">まじかるた 読み上げ / MagiKaruta Reader</title>
+<meta name="description" content="まじかるた / MagiKaruta: beeps tell you the number on the card." data-i18n-attr="content:meta.description">
+<title data-i18n="meta.title">まじかるた / MagiKaruta</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=0.11.0">
+<link rel="stylesheet" href="css/style.css?v=0.12.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='4' width='44' height='56' rx='5' fill='%23fbf8f1' stroke='%231f5a3d' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23c8381f'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -29,13 +29,8 @@
   <div class="splash-inner">
     <p class="splash-kicker" data-i18n="splash.kicker"></p>
     <h1 id="splashTitle" class="splash-title" data-i18n="app.name"></h1>
-    <p class="splash-sub" data-i18n="app.sub"></p>
     <p class="splash-lead" data-i18n="splash.lead"></p>
     <button id="btnStart" class="btn-primary btn-start" type="button" data-i18n="splash.start"></button>
-    <ul class="splash-notes">
-      <li id="noteSilent" data-i18n-html="splash.silent.html"></li>
-      <li data-i18n="splash.wake"></li>
-    </ul>
     <p class="splash-version"><span id="splashVersion" class="version">v0.0.0</span></p>
   </div>
 </section>
@@ -43,8 +38,9 @@
 <div id="app" class="app" hidden>
   <header class="top">
     <div class="brand">
-      <span class="seal" aria-hidden="true">読</span>
-      <span class="brand-name"><span data-i18n="app.name"></span><span class="brand-sub" data-i18n="app.sub"></span></span>
+      <!-- 競技かるたの取り札の形のアイコン（常磐色の縁取りの中に「ま」）。v0.12.0 で「読」の判子の飾りから替えた。 -->
+      <svg class="brand-icon" viewBox="0 0 26 36" width="26" height="36" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="23" height="33" rx="2.5" fill="#fbf8f1" stroke="#1f5a3d" stroke-width="3"/><text x="13" y="23.5" text-anchor="middle" font-size="15" font-weight="800" fill="#221e1a" font-family="Shippori Mincho B1, Hiragino Mincho ProN, Yu Mincho, serif">ま</text></svg>
+      <span class="brand-name"><span data-i18n="app.name"></span></span>
     </div>
     <nav class="top-actions">
       <button id="btnRules" class="btn-ghost" type="button" data-i18n="top.rules"></button>
@@ -195,6 +191,6 @@
   </div>
 </dialog>
 
-<script type="module" src="js/app.js?v=0.11.0"></script>
+<script type="module" src="js/app.js?v=0.12.0"></script>
 </body>
 </html>

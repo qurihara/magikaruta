@@ -12,18 +12,18 @@
 import {
   APP_VERSION, T_LEVELS, RULES, AFTER_READ_SEC, REVEAL_HOLD_MS, REVEAL_SHOW_MS, KIND_DEFS,
   DEFAULT_PUBLIC_SETTINGS,
-} from "./config.js?v=0.11.0";
+} from "./config.js?v=0.12.0";
 import {
   normalizePublicSettings, ruleOf, ruleName, ruleSummary, buildReadingOrder, drawPrepGapSec, glowSpecFor, ctxToPerf, formatT, speedWord,
   kindLabel, cardFace, cardLabel, buildHistoryView,
-} from "./core.js?v=0.11.0";
-import { translate, resolveLang, normalizeLang } from "./i18n.js?v=0.11.0";
-import { unlockAudio, audioState, setVolume, scheduleRead, stopAll, playSoundCheck } from "./audio.js?v=0.11.0";
-import { createFlasher } from "./flash.js?v=0.11.0";
-import * as store from "./storage.js?v=0.11.0";
+} from "./core.js?v=0.12.0";
+import { translate, resolveLang, normalizeLang } from "./i18n.js?v=0.12.0";
+import { unlockAudio, audioState, setVolume, scheduleRead, stopAll, playSoundCheck } from "./audio.js?v=0.12.0";
+import { createFlasher } from "./flash.js?v=0.12.0";
+import * as store from "./storage.js?v=0.12.0";
 import {
-  $, openDialog, closeDialog, wireDialogs, anyDialogOpen, setupHold, keepScreenOn, registerOffline, isTouch, isApple,
-} from "./ui.js?v=0.11.0";
+  $, openDialog, closeDialog, wireDialogs, anyDialogOpen, setupHold, keepScreenOn, registerOffline, isApple,
+} from "./ui.js?v=0.12.0";
 
 // --------------------------
 // 状態（ゲームは保存しない。設定だけを保存する）
@@ -464,7 +464,6 @@ function boot() {
   document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
   $("version").textContent = `v${APP_VERSION}`;
   $("splashVersion").textContent = `v${APP_VERSION}`;
-  if (!isApple() && !isTouch()) $("noteSilent").hidden = true;
   buildSpeedChoices();
   newGame();
   setupControls();

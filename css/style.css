@@ -98,31 +98,8 @@ button:disabled { opacity: .45; }
   letter-spacing: .08em;
   white-space: nowrap;
 }
-.splash-sub {
-  display: inline-block;
-  margin: .6rem 0 1.4rem;
-  padding: .1em .7em;
-  border: 2px solid var(--shu);
-  color: var(--shu);
-  font-family: var(--mincho);
-  font-weight: 800;
-  letter-spacing: .5em;
-  text-indent: .5em;
-  border-radius: 3px;
-}
-.splash-lead { margin: 0 auto 1.8rem; max-width: 24rem; color: var(--ink-soft); }
+.splash-lead { margin: 1.4rem auto 1.8rem; max-width: 24rem; color: var(--ink-soft); }
 .btn-start { font-size: 1.15rem; padding: .9em 1.8em; border-radius: 999px; box-shadow: var(--shadow); }
-.splash-notes {
-  list-style: none;
-  margin: 2rem auto 0;
-  padding: 0;
-  max-width: 26rem;
-  text-align: left;
-  font-size: .88rem;
-  color: var(--ink-soft);
-}
-.splash-notes li { padding: .7rem .9rem; border-top: 1px dashed var(--line); }
-.splash-notes strong { color: var(--ink); }
 
 /* ---------- 本体の配置 ---------- */
 .app {
@@ -136,31 +113,18 @@ button:disabled { opacity: .45; }
   gap: 14px;
 }
 
-.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-/* 見出し（印と題名）は右のボタンの残りの幅に収める。右のボタンは縮めない（v0.10.0）。
-   以前は題名が折り返さずにはみ出し、Pixel 7（幅412ピクセル）で「読み上げ」が「遊び方」のボタンに重なった。 */
-.brand { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0; }
-.seal {
-  flex: none;
-  width: 34px; height: 34px;
-  display: grid; place-items: center;
-  background: var(--shu);
-  color: #fff7ea;
-  font-family: var(--mincho);
-  font-weight: 800;
-  font-size: 1.15rem;
-  border-radius: 4px;
-  transform: rotate(-4deg);
-  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--shu);
-}
-/* 題名と添え字（「読み上げ」）は、同じ行に収まらなければ添え字が次の行へ折り返す。どちらも語の途中では折り返さない。 */
-.brand-name { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .5em; min-width: 0; font-family: var(--mincho); font-weight: 800; font-size: 1.25rem; line-height: 1.25; letter-spacing: .06em; }
-.brand-name > span { white-space: nowrap; }
-.brand-sub { font-family: var(--gothic); font-weight: 500; font-size: .8rem; color: var(--ink-soft); letter-spacing: .2em; }
-.top-actions { display: flex; gap: 8px; flex: none; }
+
+/* 上部の行。見出し（アイコンと題名）と右のボタンを横に並べ、1行に収まらないときは右のボタンを次の行へ回す（v0.12.0）。
+   見出しもボタンも縮めないので、どの幅でも文字とボタンは重ならない。
+   v0.10.0 までは見出しを縮めて残りの幅に収めようとしたが、縮めた箱から文字がはみ出し、幅360ピクセル以下の端末で
+   題名が「遊び方」のボタンに重なっていた（Pixel 7 の幅412ピクセルでは、添え字の「読み上げ」が重なっていた）。 */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.brand { display: flex; align-items: center; gap: 10px; flex: none; }
+/* 競技かるたの取り札の形のアイコン（index.html の SVG）。少し傾けて置く。 */
+.brand-icon { flex: none; width: 26px; height: 36px; transform: rotate(-4deg); filter: drop-shadow(0 1px 1px rgba(60,40,10,.25)); }
+.brand-name { font-family: var(--mincho); font-weight: 800; font-size: 1.25rem; line-height: 1.25; letter-spacing: .06em; white-space: nowrap; }
+.top-actions { display: flex; gap: 8px; flex: none; margin-left: auto; }
 .top-actions .btn-ghost { padding: .4em .8em; min-height: 40px; font-size: .9rem; white-space: nowrap; }
-/* 幅の狭い電話では「読み上げ」の添え字を外し、右上のボタンが折り返さないようにする。 */
-@media (max-width: 400px) { .brand-sub { display: none; } }
 
 /* ---------- ゲームの番号と t の札 ---------- */
 .plate {
@@ -558,22 +522,19 @@ input[type="range"] { accent-color: var(--tokiwa); }
 /* 英語の画面。日本語のために広く取った字間を詰め、長い語が収まるようにする。 */
 :lang(en) .splash-kicker { letter-spacing: .04em; font-size: .9rem; }
 :lang(en) .splash-title { letter-spacing: .01em; font-size: clamp(2.4rem, 12.5vw, 4.6rem); }
-:lang(en) .splash-sub { letter-spacing: .3em; }
 :lang(en) .brand-name { letter-spacing: .01em; }
-:lang(en) .brand-sub { letter-spacing: .08em; }
 :lang(en) .read-label { letter-spacing: .02em; text-indent: 0; }
 :lang(en) .read-card.is-done .read-label { letter-spacing: 0; }
 :lang(en) .sheet-head h2, :lang(en) .group legend { letter-spacing: .02em; }
 :lang(en) .plate-key, :lang(en) .count-label, :lang(en) .hist-seq-key, :lang(en) .reveal-hist-title { letter-spacing: .04em; }
 :lang(en) .hist-row-label { width: 3.4em; border-radius: 999px; }
 :lang(en) .plate-name { white-space: normal; }
-:lang(en) .splash-sub { text-indent: .3em; }
 /* 右上の言語の切り替えと、最初の画面の中身が重ならないように、上の余白を広げる。 */
 .splash { padding-top: calc(64px + env(safe-area-inset-top)); }
 /* 英語では右上のボタンの文言（How to play、Rules & speed）が長いので、幅の狭い電話では印を外し、題名とボタンを少し小さくする。
    さらに狭い電話では題名も外し、ボタンが重ならないようにする。 */
 @media (max-width: 420px) {
-  :lang(en) .seal { display: none; }
+  :lang(en) .brand-icon { display: none; }
   :lang(en) .brand-name { font-size: 1.08rem; }
   :lang(en) .top-actions { gap: 6px; }
   :lang(en) .top-actions .btn-ghost { font-size: .82rem; padding: .4em .6em; }
