@@ -123,7 +123,7 @@ const JA = {
 
   // 遊び方
   "rules.title": "遊び方",
-  "rules.video.html": "ルールを映像でも説明しています（3分、音が出ます）。<a href=\"video/magikaruta-rules.mp4?v=0.21.0\" target=\"_blank\" rel=\"noopener\">ルール紹介の映像を見る</a>",
+  "rules.video.html": "ルールを映像でも説明しています（3分、音が出ます）。<a href=\"video/magikaruta-rules.mp4?v=0.22.0\" target=\"_blank\" rel=\"noopener\">ルール紹介の映像を見る</a>",
   "rules.tab.basic": "いつものルール",
   "rules.tab.blank": "空札あり",
   "rules.tab.t": "電子音の間隔",
@@ -147,7 +147,9 @@ const JA = {
     + "<li>残った1枚は、誰にも見せずに伏せたまま脇へ置きます。これが空札です。</li>"
     + "<li>アプリは、どの値が空札かを知りません。13の値をすべて、無作為の順に読みます。</li>"
     + "<li>空札の値が読まれたら、誰も札に触れてはいけません。触れたらお手つきで、相手から札を1枚送られます。</li>"
-    + "</ol>",
+    + "</ol>"
+    + "<h3>空札を増やす遊び方</h3>"
+    + "<p>慣れてきたら、5枚ずつ配り、残った3枚を空札にしても遊べます。空札が増えるので、最後の音まで聞く駆け引きがさらに増えます。アプリの設定は「空札あり」のままで構いません。</p>",
   "rules.t.title": "電子音の間隔",
   "rules.t.lead": "電子音の鳴り始めから次の鳴り始めまでの秒数を、「ルールと速さ」で5つから選べます。",
   "rules.t.after": "間隔が長いほど、音を数えながら候補の札へ手を動かす余裕が生まれます。短いと、最後の音を聞いてから取る勝負に近づきます。",
@@ -182,7 +184,7 @@ const JA = {
   "rule.standard.name": "いつものルール",
   "rule.standard.summary": "1〜12 の12枚・空札なし",
   "rule.blank.name": "空札あり",
-  "rule.blank.summary": "1〜13 を読む・6枚ずつ配り、1枚は空札",
+  "rule.blank.summary": "1〜13 を読む・6枚ずつで空札1枚（5枚ずつなら3枚）",
   "rule.redblack.name": "赤と黒",
   "rule.redblack.summary": "赤の1〜6と黒の1〜6の12枚・最後の音の高さで色を伝える",
   "speed.0.1": "とても速い",
@@ -269,7 +271,7 @@ const EN = {
 
   // How to play
   "rules.title": "How to play",
-  "rules.video.html": "A video explains the rules too (3 min, with sound). <a href=\"video/magikaruta-rules.mp4?v=0.21.0\" target=\"_blank\" rel=\"noopener\">Rules video (in Japanese)</a>",
+  "rules.video.html": "A video explains the rules too (3 min, with sound). <a href=\"video/magikaruta-rules.mp4?v=0.22.0\" target=\"_blank\" rel=\"noopener\">Rules video (in Japanese)</a>",
   "rules.tab.basic": "Standard",
   "rules.tab.blank": "Dead card",
   "rules.tab.t": "Beep interval",
@@ -293,7 +295,9 @@ const EN = {
     + "<li>Put the one card left over aside, face down, without showing anyone. This is the dead card (a number not on the table).</li>"
     + "<li>The app doesn't know which number is the dead card. It reads all 13 numbers in random order.</li>"
     + "<li>When the dead card's number is read, nobody may touch any card. Touching a card on either your side or your opponent's side is a fault (a penalty for touching when you shouldn't): your opponent sends you one of their cards.</li>"
-    + "</ol>",
+    + "</ol>"
+    + "<h3>Playing with more dead cards</h3>"
+    + "<p>Once you are used to the game, you can also deal 5 cards each and use the 3 cards left over as dead cards. With more dead cards, it pays even more to listen all the way to the last beep. Keep the app set to Dead card.</p>",
   "rules.t.title": "Beep interval",
   "rules.t.lead": "In Rules & speed, you can choose from five settings for the time from the start of one beep to the start of the next.",
   "rules.t.after": "The longer the interval, the more time you have to move your hand toward likely cards while counting. The shorter it is, the more the game becomes a race to grab the card after the last beep.",
@@ -328,7 +332,7 @@ const EN = {
   "rule.standard.name": "Standard",
   "rule.standard.summary": "12 cards, 1–12, no dead card",
   "rule.blank.name": "Dead card",
-  "rule.blank.summary": "Reads 1–13; deal 6 each, one card is dead",
+  "rule.blank.summary": "Reads 1–13; deal 6 each for 1 dead card (5 each for 3)",
   "rule.redblack.name": "Red & Black",
   "rule.redblack.summary": "12 cards: red 1–6 and black 1–6; the last beep's pitch tells the color",
   "speed.0.1": "Very fast",
