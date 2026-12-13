@@ -123,7 +123,7 @@ const JA = {
 
   // 遊び方
   "rules.title": "遊び方",
-  "rules.video.html": "ルールを映像でも説明しています（3分、音が出ます）。<a href=\"video/magikaruta-rules.mp4?v=0.22.0\" target=\"_blank\" rel=\"noopener\">ルール紹介の映像を見る</a>",
+  "rules.video.html": "ルールを映像でも説明しています（3分、音が出ます）。<a href=\"video/magikaruta-rules.mp4?v=0.23.0\" target=\"_blank\" rel=\"noopener\">ルール紹介の映像を見る</a>",
   "rules.tab.basic": "いつものルール",
   "rules.tab.blank": "空札あり",
   "rules.tab.t": "電子音の間隔",
@@ -184,7 +184,7 @@ const JA = {
   "rule.standard.name": "いつものルール",
   "rule.standard.summary": "1〜12 の12枚・空札なし",
   "rule.blank.name": "空札あり",
-  "rule.blank.summary": "1〜13 を読む・6枚ずつで空札1枚（5枚ずつなら3枚）",
+  "rule.blank.summary": "1〜13 を読む・6枚ずつで空札1枚（5枚ずつなら空札3枚）",
   "rule.redblack.name": "赤と黒",
   "rule.redblack.summary": "赤の1〜6と黒の1〜6の12枚・最後の音の高さで色を伝える",
   "speed.0.1": "とても速い",
@@ -271,7 +271,7 @@ const EN = {
 
   // How to play
   "rules.title": "How to play",
-  "rules.video.html": "A video explains the rules too (3 min, with sound). <a href=\"video/magikaruta-rules.mp4?v=0.22.0\" target=\"_blank\" rel=\"noopener\">Rules video (in Japanese)</a>",
+  "rules.video.html": "A video explains the rules too (3 min, with sound). <a href=\"video/magikaruta-rules.mp4?v=0.23.0\" target=\"_blank\" rel=\"noopener\">Rules video (in Japanese)</a>",
   "rules.tab.basic": "Standard",
   "rules.tab.blank": "Dead card",
   "rules.tab.t": "Beep interval",
