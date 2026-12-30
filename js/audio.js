@@ -5,8 +5,8 @@
 // setTimeout では鳴らさないので、端末が忙しくても音の間隔はずれない。
 // ==========================
 
-import { AUDIO, KIND_DEFS } from "./config.js?v=0.25.2";
-import { buildToneTimeline } from "./core.js?v=0.25.2";
+import { AUDIO, KIND_DEFS } from "./config.js?v=0.25.3";
+import { buildToneTimeline } from "./core.js?v=0.25.3";
 
 let ctx = null;
 let master = null;

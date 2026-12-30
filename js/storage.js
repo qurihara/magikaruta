@@ -5,7 +5,7 @@
 // ゲームの記録は残さない。プライベートブラウズなどで使えない場合も、アプリは動き続ける。すべての読み書きを try/catch で包む。
 // ==========================
 
-import { STORAGE_PREFIX } from "./config.js?v=0.25.2";
+import { STORAGE_PREFIX } from "./config.js?v=0.25.3";
 
 const SETTINGS_KEY = STORAGE_PREFIX + "settings";
 const LANG_KEY = STORAGE_PREFIX + "lang";
