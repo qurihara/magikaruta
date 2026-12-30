@@ -34,7 +34,7 @@ Open the English version: https://unryu.org/magikaruta/?lang=en
 アプリは、まだ読んでいない札から一様に無作為に1枚を選んで読み、同じ札を1つのゲームの中で2回読みません。
 全部を読み終えると「読む」のボタンが「新しいゲーム」に変わります。途中で打ち切るときは「新しいゲーム」を押します（確認が出ます）。
 
-ルールは映像でも説明しています（3分、音が出ます、ナレーションは日本語）：https://unryu.org/magikaruta/video/magikaruta-rules.mp4
+ルールは映像でも説明しています（3分、音が出ます、ナレーションは日本語）：https://unryu.org/magikaruta/video/magikaruta-rules.mp4 （英語のバージョン：https://unryu.org/magikaruta/video/magikaruta-rules-en.mp4 ）
 
 ### 電子音の間隔
 
@@ -147,7 +147,7 @@ GitHub Pages が、このリポジトリの main の枝の最上位のフォル�
 - `js/ui.js`：小さな画面の部品（ダイアログ、長押し、画面の消灯の防止、オフラインの準備）
 - `js/app.js`、`js/storage.js`：画面の処理と、設定の保存
 - `sw.js`：オフラインのためのサービスワーカー
-- `video/magikaruta-rules.mp4`：ルール紹介の映像
+- `video/magikaruta-rules.mp4`、`video/magikaruta-rules-en.mp4`：ルール紹介の映像（日本語、英語。背景音楽："Mining by Moonlight" Kevin MacLeod、CC BY 4.0）
 - `video/magikaruta-play-highlights.mp4`：上級者の対戦の映像（2026年12月6日に撮影。背景音楽："Hustle" Kevin MacLeod、CC BY 4.0）
 - `video/magikaruta-expert-interview.mp4`：上級者のインタビューの映像（2026年12月6日に撮影。背景音楽："Carefree" Kevin MacLeod、CC BY 4.0）
 - `docs/ja-text.md`：画面に出る日本語の文言の一覧（校閲用。どの場面でどう使っているかの説明つき）
@@ -156,6 +156,7 @@ GitHub Pages が、このリポジトリの main の枝の最上位のフォル�
 
 ## 変更履歴
 
+- v0.27.0（2026-12-30）：ルール紹介の映像の英語のバージョン（video/magikaruta-rules-en.mp4、3分11秒）を足し、紹介のページとアプリの英語の画面から開けるようにした。
 - v0.26.1（2026-12-30）：紹介のページの上級者の映像の、英語の名前の書き方をそろえた。
 - v0.26.0（2026-12-30）：紹介のページの上級者の対戦の映像とインタビューの映像に、英語の字幕を併記した。対戦の映像で、お手つきではない場面に「お手つき」と表示していた誤りを直した。
 - v0.25.3（2026-12-30）：紹介のページ（about.html）から、上級者の感想を文章で紹介する部分を外した。
@@ -182,7 +183,7 @@ GitHub Pages が、このリポジトリの main の枝の最上位のフォル�
 
 ## ライセンス
 
-このリポジトリのプログラム、文書、ルール紹介の映像（`video/magikaruta-rules.mp4`）は、MIT ライセンスで公開しています（2026-12-18 から。LICENSE を参照してください）。
+このリポジトリのプログラム、文書、ルール紹介の映像（`video/magikaruta-rules.mp4`、`video/magikaruta-rules-en.mp4`）は、MIT ライセンスで公開しています（2026-12-18 から。LICENSE を参照してください）。
 
 ただし、次の映像は MIT ライセンスの対象ではありません。出演者が映っているため、視聴のためだけに公開しています。改変と再配布は許可していません。
 
@@ -191,7 +192,7 @@ GitHub Pages が、このリポジトリの main の枝の最上位のフォル�
 
 この2つの映像の背景音楽は、Kevin MacLeod（incompetech.com）の "Hustle" と "Carefree" で、CC BY 4.0（https://creativecommons.org/licenses/by/4.0/ ）で提供されています。
 
-The programs, the documents and the rules video (`video/magikaruta-rules.mp4`) in this repository are released under the MIT License (see LICENSE).
+The programs, the documents and the rules videos (`video/magikaruta-rules.mp4` and `video/magikaruta-rules-en.mp4`) in this repository are released under the MIT License (see LICENSE).
 
 The following videos are NOT covered by the MIT License. They show real players and are published for viewing only. Modification and redistribution are not permitted.
 
