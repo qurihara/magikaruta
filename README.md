@@ -9,7 +9,12 @@
 このアプリは Yohei Yanase さんの Unity 版（https://unityroom.com/games/magikaruta ）を、スマートフォンでも使えるウェブアプリとして作り直したものです。
 
 素の HTML、CSS、JavaScript だけで書いてあり、ビルドの工程も外部のパッケージもありません（Google Fonts の書体だけを読み込みます）。
-画面は日本語と英語で表示できます。下の「英語版」の節を見てください。
+画面は日本語、ひらがな（子ども向け）、英語で表示できます。下の「英語版」の節を見てください。
+
+## 紹介のページ
+
+まじかるたの紹介のページ（https://unryu.org/magikaruta/about.html ）は、まじかるたとは、ルール紹介の映像、上達のこつ、上級者のインタビューの映像を、日本語、ひらがな、英語の3つで載せています。
+本文は about.html に3つの言語で直接書いてあり、js/about.js が、アプリと同じ決め方（?lang=、保存した選択、端末の言語）でどれを見せるかを決めます。
 
 ## English
 
@@ -143,12 +148,18 @@ GitHub Pages が、このリポジトリの main の枝の最上位のフォル�
 - `js/app.js`、`js/storage.js`：画面の処理と、設定の保存
 - `sw.js`：オフラインのためのサービスワーカー
 - `video/magikaruta-rules.mp4`：ルール紹介の映像
+- `video/magikaruta-play-highlights.mp4`：上級者の対戦の映像（2026年12月6日に撮影。背景音楽："Hustle" Kevin MacLeod、CC BY 4.0）
+- `video/magikaruta-expert-interview.mp4`：上級者のインタビューの映像（2026年12月6日に撮影。背景音楽："Carefree" Kevin MacLeod、CC BY 4.0）
 - `docs/ja-text.md`：画面に出る日本語の文言の一覧（校閲用。どの場面でどう使っているかの説明つき）
 - `tools/stamp_version.mjs`：バージョンの数字を読み込みの URL などに書き込むスクリプト
 - `test/core.test.js`、`test/history.test.js`、`test/i18n.test.js`：検査（`history.test.js` は読まれた札の履歴の組み立て、`i18n.test.js` は辞書と言語の決め方）
 
 ## 変更履歴
 
+- v0.25.2（2026-12-30）：紹介のページ（about.html）の言葉遣いを、日本語、ひらがな、英語の3つの言語で直した。「先に取った人がもらえます」をルールに合わせて「先に触れた人が、そのトランプを取ります」に直し、上級者の感想の引用を、インタビューの映像の発言に合わせた。
+- v0.25.1（2026-12-30）：紹介のページ（about.html）の上級者のインタビューの映像を、すべての場面を質問の声から始める新しい映像（4分12秒）に差し替えた。長さの表記を、日本語、ひらがな、英語の3つの言語で直した。
+- v0.25.0（2026-12-29）：紹介のページ（about.html）に、上級者の対戦の映像（video/magikaruta-play-highlights.mp4、59秒）を、日本語、ひらがな、英語の3つの言語で足した。
+- v0.24.0（2026-12-16）：画面の言語に、子ども向けの「ひらがな」（ひらがなとカタカナだけで書き、言葉の区切りに空白を入れる）を足した。紹介のページ（about.html）を、日本語、ひらがな、英語の3つで新しく作り、最初の画面と本体の下の欄から開けるようにした。紹介のページには、まじかるたとは、ルール紹介の映像、上達のこつ、12/6 の上級者のインタビューの映像（video/magikaruta-expert-interview.mp4）を載せた。読み上げの動きは変えていない。
 - v0.23.0（2026-12-13）：「ルールと速さ」の空札ありの短い説明の「5枚ずつなら3枚」を「5枚ずつなら空札3枚」に直した。
 - v0.22.0（2026-12-13）：空札ありの遊び方に、5枚ずつ配って残りの3枚を空札にする「空札を増やす遊び方」の説明を、日本語と英語で足した。「ルールと速さ」の空札ありの短い説明も合わせて変えた。読み上げの動きは変えていない。
 - v0.21.0（2026-12-04）：開始音を選ぶための試聴のページ（docs/cue-candidates.html）を消した。開始音が M2 に決まり、役目を終えたためである。
@@ -168,6 +179,20 @@ GitHub Pages が、このリポジトリの main の枝の最上位のフォル�
 
 ## ライセンス
 
-このリポジトリのプログラム、文書、映像は、MIT ライセンスで公開しています（2026-12-18 から。LICENSE を参照してください）。
+このリポジトリのプログラム、文書、ルール紹介の映像（`video/magikaruta-rules.mp4`）は、MIT ライセンスで公開しています（2026-12-18 から。LICENSE を参照してください）。
 
-This repository, including the programs, the documents and the videos, is released under the MIT License (see LICENSE).
+ただし、次の映像は MIT ライセンスの対象ではありません。出演者が映っているため、視聴のためだけに公開しています。改変と再配布は許可していません。
+
+- `video/magikaruta-play-highlights.mp4`（上級者の対戦の映像）
+- `video/magikaruta-expert-interview.mp4`（上級者のインタビューの映像）
+
+この2つの映像の背景音楽は、Kevin MacLeod（incompetech.com）の "Hustle" と "Carefree" で、CC BY 4.0（https://creativecommons.org/licenses/by/4.0/ ）で提供されています。
+
+The programs, the documents and the rules video (`video/magikaruta-rules.mp4`) in this repository are released under the MIT License (see LICENSE).
+
+The following videos are NOT covered by the MIT License. They show real players and are published for viewing only. Modification and redistribution are not permitted.
+
+- `video/magikaruta-play-highlights.mp4` (expert players in action)
+- `video/magikaruta-expert-interview.mp4` (interviews with expert players)
+
+The background music of these two videos, "Hustle" and "Carefree" by Kevin MacLeod (incompetech.com), is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/ ).

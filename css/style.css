@@ -511,6 +511,16 @@ input[type="range"] { accent-color: var(--tokiwa); }
 .foot { justify-content: space-between; align-items: center; gap: 12px; }
 .foot-lang .lang-btn { min-height: 32px; font-size: .76rem; padding: 0 .75em; }
 
+/* ひらがなのモード（v0.24.0）。言葉の区切りの空白でだけ改行し、言葉の途中では改行しない。 */
+html[data-mode="hira"] body { word-break: keep-all; overflow-wrap: anywhere; }
+/* ルールの名前（「いつもの ルール」など）は、空白の位置で折り返してよい。英語の画面と同じ扱いにする。 */
+html[data-mode="hira"] .plate-name { white-space: normal; }
+
+/* 紹介のページ（about.html）へのリンク（v0.24.0）。最初の画面では「はじめる」の下に、本体の画面では下の欄に置く。 */
+.splash-about { margin: 1.1rem 0 0; text-align: center; }
+.about-link { color: var(--tokiwa); font-size: .92rem; text-underline-offset: .2em; }
+.foot-about { font-size: .76rem; }
+
 /* 英語の画面。日本語のために広く取った字間を詰め、長い語が収まるようにする。 */
 :lang(en) .splash-kicker { letter-spacing: .04em; font-size: .9rem; }
 :lang(en) .splash-title { letter-spacing: .01em; font-size: clamp(2.4rem, 12.5vw, 4.6rem); }

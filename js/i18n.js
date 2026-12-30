@@ -14,19 +14,30 @@
 //   電子音の間隔 → beep interval、いつものルール → Standard、空札あり → Dead card、赤と黒 → Red & Black。
 // ==========================
 
-export const LANGS = ["ja", "en"];
+// "hira" は子ども向けの日本語で、ひらがなとカタカナだけで書き、言葉の区切りに空白を入れる（v0.24.0）。
+// 漢字は数字の後ろの単位にも使わない。画面の選択の欄では「ひらがな」と表示する。
+export const LANGS = ["ja", "hira", "en"];
 export const DEFAULT_LANG = "ja";
 
 // 使う人がまだ言語を選んでいないときの既定。端末の言語が ja で始まれば日本語、それ以外は英語にする。
+// ひらがなは、使う人が選んだときだけ使う。
 export function langFromNavigator(navLang) {
   return typeof navLang === "string" && /^ja\b/i.test(navLang.trim()) ? "ja" : "en";
 }
 
-// 文字列を "ja" か "en" にそろえる。"en-US" や "JA" も受け付ける。知らない値なら null を返す。
+// 文字列を "ja"、"hira"、"en" のどれかにそろえる。"en-US" や "JA" も受け付ける。知らない値なら null を返す。
+// "ja-Hira"（ひらがなの書き方を表す言語の名前）は "hira" として受け付ける。
 export function normalizeLang(value) {
   if (typeof value !== "string") return null;
-  const head = value.trim().toLowerCase().split(/[-_]/)[0];
+  const v = value.trim().toLowerCase();
+  if (v === "ja-hira" || v === "ja_hira") return "hira";
+  const head = v.split(/[-_]/)[0];
   return LANGS.includes(head) ? head : null;
+}
+
+// HTML の lang 属性に入れる値。ひらがなのモードも日本語として読み上げられるように "ja" にする。
+export function htmlLangOf(lang) {
+  return lang === "hira" ? "ja" : lang;
 }
 
 // 言語を決める。URL の ?lang= の指定を最優先し、次に localStorage に保存した選択、最後に端末の言語を使う。
@@ -66,6 +77,7 @@ const JA = {
   "app.name": "まじかるた",
   "splash.lead": "電子音の鳴る回数を数えて、その数字の札を早く取りましょう。",
   "splash.start": "はじめる",
+  "splash.about": "まじかるたについて",
 
   // 本体の画面の上部と、ルールと速さの札
   "top.rules": "遊び方",
@@ -123,7 +135,7 @@ const JA = {
 
   // 遊び方
   "rules.title": "遊び方",
-  "rules.video.html": "ルールを映像でも説明しています（3分、音が出ます）。<a href=\"video/magikaruta-rules.mp4?v=0.23.0\" target=\"_blank\" rel=\"noopener\">ルール紹介の映像を見る</a>",
+  "rules.video.html": "ルールを映像でも説明しています（3分、音が出ます）。<a href=\"video/magikaruta-rules.mp4?v=0.25.2\" target=\"_blank\" rel=\"noopener\">ルール紹介の映像を見る</a>",
   "rules.tab.basic": "いつものルール",
   "rules.tab.blank": "空札あり",
   "rules.tab.t": "電子音の間隔",
@@ -214,6 +226,7 @@ const EN = {
   "app.name": "MagiKaruta",
   "splash.lead": "Count the beeps and grab the card with that number, fast.",
   "splash.start": "Start",
+  "splash.about": "About MagiKaruta",
 
   // Top bar and the rules-and-speed plate
   "top.rules": "How to play",
@@ -271,7 +284,7 @@ const EN = {
 
   // How to play
   "rules.title": "How to play",
-  "rules.video.html": "A video explains the rules too (3 min, with sound). <a href=\"video/magikaruta-rules.mp4?v=0.23.0\" target=\"_blank\" rel=\"noopener\">Rules video (in Japanese)</a>",
+  "rules.video.html": "A video explains the rules too (3 min, with sound). <a href=\"video/magikaruta-rules.mp4?v=0.25.2\" target=\"_blank\" rel=\"noopener\">Rules video (in Japanese)</a>",
   "rules.tab.basic": "Standard",
   "rules.tab.blank": "Dead card",
   "rules.tab.t": "Beep interval",
@@ -351,4 +364,157 @@ const EN = {
   "confirm.new": "End and start a new game",
 };
 
-export const DICT = { ja: JA, en: EN };
+// 子ども向けの日本語（ひらがな）。ひらがなとカタカナだけで書き、言葉の区切りに空白を入れる（v0.24.0）。
+// 鍵の集合と {…} の名前は、日本語の辞書と同じにする（test/i18n.test.js で検査する）。
+// 用語の対応：札 → ふだ、自陣 → じぶんの まえ、空札 → からふだ、お手つき → おてつき、電子音 → ピンの おと、
+//   準備音 → じゅんびの おと、電子音の間隔 → おとの はやさ、送り札 → ふだを 1まい わたす。
+const HIRA = {
+  // ページ
+  "meta.title": "まじかるた",
+  "meta.description": "トランプで あそべる かるたの ゲーム、まじかるたの アプリ。",
+  "lang.group": "ことば",
+
+  // 最初の画面
+  "splash.kicker": "トランプで あそべる かるたの ゲーム",
+  "app.name": "まじかるた",
+  "splash.lead": "ピンの おとの かずを かぞえて、その かずの ふだを はやく とろう。",
+  "splash.start": "はじめる",
+  "splash.about": "まじかるたって なに？",
+
+  // 本体の画面の上部と、ルールと速さの札
+  "top.rules": "あそびかた",
+  "top.settings": "ルールと はやさ",
+  "plate.aria": "ルールと はやさを かえる",
+  "plate.rule": "ルール",
+  "plate.speed": "おとの はやさ",
+  "plate.every": "{t} びょうごと",
+
+  // 読んだ札と履歴
+  "count.label": "よんだ ふだ",
+  "count.of": "／{total}まい",
+  "hist.aria": "よんだ ふだの きろく",
+  "hist.seqKey": "よんだ じゅん",
+  "hist.empty": "まだ ないよ",
+  "hist.pending": "？",
+  "hist.pendingAria": "さっき よんだ ふだ（まだ ださない）",
+  "hist.noteNext": "さっき よんだ ふだは、つぎを よむか、こたえを たしかめると でるよ。",
+  "hist.noteLast": "さいごに よんだ ふだは、こたえを たしかめると でるよ。",
+  "hist.cellRead": "{card}：{order}ばんめに よんだ",
+  "hist.cellUnread": "{card}：まだ よんで いない",
+  "card.withKind": "{kind}{value}",
+
+  // 状態の文と注意
+  "status.first": "「よむ」を おすと、じゅんびの おとの あとに ピンの おとが なるよ。",
+  "status.next": "ふだを とったら、つぎを よもう。",
+  "status.reading": "{n}まいめを よんで いるよ。",
+  "status.done": "ぜんぶの ふだを よんだよ。おすと つぎの ゲームが はじまるよ。",
+  "status.audioFailed": "おとが でなかったよ。もう いちど おしてね。",
+  "status.newGame": "あたらしい ゲームの じゅんびが できたよ。",
+  "status.ruleChanged": "{rule}で あたらしい ゲームを はじめるよ。",
+  "status.speedChanged": "おとの はやさを {t} びょう（{word}）に したよ。",
+  "status.holdHint": "こたえは、ボタンを ながく おすと でるよ。",
+  "notice.apple": "おとが でない ときは、おとを けす スイッチを きって、おとを おおきく してね。",
+
+  // ボタン
+  "read.label": "よむ",
+  "read.sub": "{n}まいめ",
+  "read.readingLabel": "よんで いるよ",
+  "read.readingSub": "おとを きいてね",
+  "read.doneLabel": "あたらしい ゲーム",
+  "read.doneSub": "{total}まいを よみおわったよ",
+  "reveal.button": "こたえを たしかめる",
+  "reveal.hint": "ながおし",
+  "newGame.button": "あたらしい ゲーム",
+  "common.close": "とじる",
+
+  // 答えの表示
+  "reveal.titleDefault": "さっき よんだ ふだ",
+  "reveal.title": "{n}まいめの ふだ",
+  "reveal.face": "（{face}）",
+  "reveal.histTitle": "この ゲームで よんだ じゅん",
+  "reveal.histItem": "{value}{kind}",
+  "reveal.closeHint": "がめんを さわると とじるよ",
+
+  // 遊び方
+  "rules.title": "あそびかた",
+  "rules.video.html": "ルールを どうがでも せつめいして いるよ（3ぷん、おとが でるよ）。<a href=\"video/magikaruta-rules.mp4?v=0.25.2\" target=\"_blank\" rel=\"noopener\">ルールの どうがを みる</a>",
+  "rules.tab.basic": "いつもの ルール",
+  "rules.tab.blank": "からふだ あり",
+  "rules.tab.t": "おとの はやさ",
+  "rules.tab.redblack": "あかと くろ",
+  "rules.basic.html":
+    "<h3>いつもの ルール（1〜12、からふだ なし）</h3>"
+    + "<ol>"
+    + "<li>1から 12までの かずが かいてある ふだを 12まい よういします（トランプの A〜Q でも あそべます）。</li>"
+    + "<li>よく まぜて くばります。2にんなら 6まいずつです。かずが みえるように して、じぶんの まえに ならべます。あいての てが とどく ところに おきます。</li>"
+    + "<li>さいしょの おとが なるまでは、ふだに てを のせずに まちます。</li>"
+    + "<li>「よむ」を おすと、じゅんびの おとの あとに 「ピン」が 1〜12かい なります。さいごの 1かいだけ たかい おとです。なった かずと おなじ かずの ふだを とります。</li>"
+    + "<li>さきに ふだに さわった ひとが、その ふだを とります。あいての まえの ふだを とったら、じぶんの ふだを 1まい あいてに わたします。</li>"
+    + "<li>じぶんの まえの ふだが さきに なくなった ひとの かちです。アプリは おなじ かずを 2かい よみません。</li>"
+    + "</ol>"
+    + "<p class=\"aside\">おなじ ときに さわった ときは、その ふだが おいて あった ほうの ひとの ものに します。どちらが さきかは、あそぶ ひとどうしで きめます。</p>",
+  "rules.blank.html":
+    "<h3>からふだ あり（1〜13を よむ）</h3>"
+    + "<p>つかわない ふだ（からふだ）を まぜると、さいごの おとまで よく きく ことが だいじに なります。</p>"
+    + "<ol>"
+    + "<li>1から 13までの ふだを 13まい よういして、よく まぜて 2にんに 6まいずつ くばります。</li>"
+    + "<li>のこった 1まいは、だれにも みせずに うらがえして よこに おきます。これが からふだです。</li>"
+    + "<li>アプリは、どの かずが からふだかを しりません。13の かずを ぜんぶ、ばらばらの じゅんに よみます。</li>"
+    + "<li>からふだの かずが よまれたら、だれも ふだに さわっては いけません。さわったら おてつきで、あいてから ふだを 1まい わたされます。</li>"
+    + "</ol>"
+    + "<h3>からふだを ふやす あそびかた</h3>"
+    + "<p>なれて きたら、5まいずつ くばって、のこった 3まいを からふだに しても あそべます。からふだが ふえるので、さいごの おとまで きく ことが もっと だいじに なります。アプリは「からふだ あり」の ままで だいじょうぶです。</p>",
+  "rules.t.title": "おとの はやさ",
+  "rules.t.lead": "ピンの おとが なってから つぎの おとが なるまでの じかんを、「ルールと はやさ」で 5つから えらべます。",
+  "rules.t.after": "ゆっくりに すると、おとを かぞえながら ふだの ほうへ てを うごかす よゆうが できます。はやく すると、さいごの おとを きいてから とる しょうぶに ちかく なります。",
+  "rules.t.legend": "{word}：{t} びょうごと",
+  "rules.t.default": "（はじめの せってい）",
+  "rules.redblack.html":
+    "<h3>あかと くろ（ほかの あそびかた）</h3>"
+    + "<p>あかの 1〜6と くろの 1〜6の、12まいで あそびます（トランプの ♥と ♠の A〜6 でも あそべます）。おなじ かずの ふだが、あかと くろで 2まいずつ あります。</p>"
+    + "<p>なった かずで かずを、さいごの おとの たかさで いろを ききわけて とります。</p>"
+    + "<ul class=\"kind-legend\">"
+    + "<li style=\"--kind: #c8321e\"><span class=\"sw\"></span><b>あか</b><span class=\"d\">さいごの おとが たかい</span></li>"
+    + "<li style=\"--kind: #2b2723\"><span class=\"sw\"></span><b>くろ</b><span class=\"d\">さいごの おとが ひくい</span></li>"
+    + "</ul>"
+    + "<p>さいごの おとが なるまでは いろが わからないので、かずが わかっても、まだ とれない ことが あります。「ルールと はやさ」の「おとを ためす」で、2つの おとを ききくらべられます。</p>",
+
+  // ルールと速さ
+  "settings.title": "ルールと はやさ",
+  "settings.rules": "ルール",
+  "settings.other": "ほかの あそびかた",
+  "settings.speed": "おとの はやさ",
+  "settings.speedHelp": "ピンの おとが なってから つぎの おとが なるまでの びょうすうです。",
+  "settings.seconds": "{t} びょう",
+  "settings.soundCheck": "おとを ためす",
+  "settings.soundCheckHelp": "じゅんびの おと、ふつうの おと、さいごの たかい おとの じゅんに なります。",
+  "settings.soundCheckHelpKinds": "じゅんびの おと、ふつうの おとの あと、あかの さいごの おと（たかい）と くろの さいごの おと（ひくい）が なります。",
+  "settings.applyRule": "ルールを かえると、いまの ゲームを やめて あたらしい ゲームを はじめます。",
+  "settings.applySpeed": "おとの はやさは、つぎに よむ ふだから かわります。",
+  "settings.cancel": "やめる",
+  "settings.save": "きめる",
+
+  // ルールの名前と要約、速さの言葉、札の種類
+  "rule.standard.name": "いつもの ルール",
+  "rule.standard.summary": "1〜12の 12まい・からふだ なし",
+  "rule.blank.name": "からふだ あり",
+  "rule.blank.summary": "1〜13を よむ・6まいずつで からふだ 1まい（5まいずつなら からふだ 3まい）",
+  "rule.redblack.name": "あかと くろ",
+  "rule.redblack.summary": "あかの 1〜6と くろの 1〜6の 12まい・さいごの おとの たかさで いろが わかる",
+  "speed.0.1": "とても はやい",
+  "speed.0.2": "はやい",
+  "speed.0.4": "ふつう",
+  "speed.0.8": "ゆっくり",
+  "speed.1.6": "とても ゆっくり",
+  "kind.red": "あか",
+  "kind.black": "くろ",
+
+  // 新しいゲームの確認
+  "confirm.title": "いまの ゲームを やめる？",
+  "confirm.textDefault": "まだ よんで いない ふだが あるよ。",
+  "confirm.text": "{total}まいの うち {n}まいを よんだ ところだよ。",
+  "confirm.keep": "つづける",
+  "confirm.new": "やめて あたらしい ゲーム",
+};
+
+export const DICT = { ja: JA, hira: HIRA, en: EN };

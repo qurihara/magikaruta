@@ -22,6 +22,10 @@ const targets = [
   // index.html の src と href のうち、手元のファイル（css/style.css、js/app.js）を指すもの。
   ["index.html", (s) => s.replace(/\b(src|href)="((?:\.\/)?(?:[\w-]+\/)*[\w-]+\.(?:js|css))(\?v=[^"]*)?"/g,
     (_, attr, f) => `${attr}="${f}?v=${V}"`)],
+  // about.html（紹介のページ、v0.24.0）の src と href。手元の JavaScript と CSS のほか、写真（img/）と映像（video/）にも付ける。
+  ["about.html", (s) => s
+    .replace(/\b(src|href)="((?:\.\/)?(?:[\w-]+\/)*[\w-]+\.(?:js|css))(\?v=[^"]*)?"/g, (_, attr, f) => `${attr}="${f}?v=${V}"`)
+    .replace(/\b(src)="((?:img|video)\/[\w-]+\.(?:jpg|png|mp4))(\?v=[^"]*)?"/g, (_, attr, f) => `${attr}="${f}?v=${V}"`)],
   // sw.js の保存領域の名前。
   ["sw.js", (s) => s.replace(/const CACHE = "magikaruta-v[^"]*";/, `const CACHE = "magikaruta-v${V}";`)],
   // package.json の version。

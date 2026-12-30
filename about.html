@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3ede0">
+<!-- まじかるたの紹介のページ（v0.24.0、2026-12-16 に作成）。
+     本文は日本語、ひらがな（子ども向け）、英語の3つを、それぞれ article[data-lang] に書く。
+     js/about.js が、URL の ?lang=、保存した選択、端末の言語の順に言語を決め、その言語の article だけを見せる。
+     JavaScript が動かないときは、日本語の article だけが見える。
+     読み手として、家族と子どもを一番に想定する。 -->
+<meta name="description" content="まじかるた：トランプとスマートフォンで遊べる、音の競技かるた。 MagiKaruta: competitive karuta with beeps and playing cards.">
+<title>まじかるたについて / About MagiKaruta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=0.25.2">
+<link rel="stylesheet" href="css/about.css?v=0.25.2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='4' width='44' height='56' rx='5' fill='%23fbf8f1' stroke='%231f5a3d' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23c8381f'/%3E%3C/svg%3E">
+</head>
+<body class="about-page">
+
+<header class="about-top">
+  <a class="about-back app-link" href="index.html"><span data-l="ja">アプリで遊ぶ</span><span data-l="hira" hidden>アプリで あそぶ</span><span data-l="en" hidden>Play</span></a>
+  <div class="lang-switch" role="group" aria-label="言語 / Language">
+    <button type="button" class="lang-btn" data-lang="ja" lang="ja">日本語</button>
+    <button type="button" class="lang-btn" data-lang="hira" lang="ja">ひらがな</button>
+    <button type="button" class="lang-btn" data-lang="en" lang="en">English</button>
+  </div>
+</header>
+
+<!-- ======================= 日本語 ======================= -->
+<article class="about" data-lang="ja" lang="ja">
+  <section class="about-hero">
+    <p class="about-kicker">トランプとスマートフォンで遊べる、音の<ruby>競技<rt>きょうぎ</rt></ruby>かるた</p>
+    <h1 class="about-title">まじかるた</h1>
+    <p class="about-lead">「ピン」という音を数えて、その数字のトランプを、だれよりも早く取ろう。</p>
+    <p><a class="btn-primary about-cta app-link" href="index.html">アプリで遊ぶ</a></p>
+  </section>
+
+  <!-- S1 まじかるたとは -->
+  <section class="about-sec">
+    <h2>まじかるたってどんな遊び？</h2>
+    <p>まじかるたは、<ruby>競技<rt>きょうぎ</rt></ruby>かるたの<ruby>読<rt>よ</rt></ruby>み<ruby>手<rt>て</rt></ruby>の代わりにアプリが鳴らす「ピン」という音を数えて、その数字のトランプを取り合う遊びです。鳴った回数と同じ数字のトランプに先に触れた人が、そのトランプを取ります。</p>
+    <p><ruby>和歌<rt>わか</rt></ruby>を覚えなくても、日本語が読めなくても大丈夫です。子どもも大人も、同じスタートラインから遊べます。</p>
+    <ul class="about-needs">
+      <li><b>用意するもの</b>トランプの A〜Q（1〜12）の12枚と、スマートフォンかタブレット。空札ありで遊ぶときは、K（13）を加えた13枚</li>
+      <li><b>遊ぶ人数</b>2人から4人まで</li>
+      <li><b>かかる時間</b>1回およそ10分</li>
+    </ul>
+  </section>
+
+  <!-- S4 遊び方（ルール紹介の動画） -->
+  <section class="about-sec">
+    <h2>遊び方</h2>
+    <figure class="about-video">
+      <video controls preload="metadata" playsinline src="video/magikaruta-rules.mp4?v=0.25.2"></video>
+      <figcaption>ルールを説明する動画（3分、音が出ます）</figcaption>
+    </figure>
+  </section>
+
+  <!-- S5 遊び方のこつ -->
+  <section class="about-sec">
+    <h2>上手になるためのこつ</h2>
+    <p>まじかるたでは、<ruby>競技<rt>きょうぎ</rt></ruby>かるたの<ruby>技<rt>わざ</rt></ruby>が、そのまま使えます。</p>
+    <dl class="about-tips">
+      <dt>音の途中で答えが分かることがある</dt>
+      <dd>たとえば、11のトランプがもう取られていて、12のトランプがまだ残っているときは、11回鳴った時点で、答えは12だと分かります。最後の音を待たずに取りにいけます。これは、<ruby>競技<rt>きょうぎ</rt></ruby>かるたの「<ruby>決<rt>き</rt></ruby>まり<ruby>字<rt>じ</rt></ruby>」に似ています。</dd>
+      <dt><ruby>囲<rt>かこ</rt></ruby>い<ruby>手<rt>て</rt></ruby></dt>
+      <dd>答えになりそうなトランプを、手で囲って守ります。相手が取りにくくなります。</dd>
+      <dt><ruby>渡<rt>わた</rt></ruby>り<ruby>手<rt>て</rt></ruby></dt>
+      <dd>答えになりそうなトランプに、順番に手を動かしていきます。</dd>
+    </dl>
+  </section>
+
+  <!-- S2 上級者のインタビュー -->
+  <section class="about-sec">
+    <h2>競技かるたの上級者に遊んでもらいました</h2>
+    <p>2026年12月6日に、<ruby>競技<rt>きょうぎ</rt></ruby>かるたの<ruby>上級者<rt>じょうきゅうしゃ</rt></ruby>のみなさんに、まじかるたで遊んでもらいました。「見ていて盛り上がれる競技だなと思った」「文字も使わないので、2、3歳ぐらいからできるんじゃない？」と話してくれました。百首を覚える必要がないので「スタートラインは誰でも同じ」という感想もいただきました。</p>
+    <figure class="about-video">
+      <video controls preload="metadata" playsinline src="video/magikaruta-play-highlights.mp4?v=0.25.2"></video>
+      <figcaption>上級者のみなさんの対戦の様子（59秒、音が出ます）</figcaption>
+    </figure>
+    <figure class="about-video">
+      <video controls preload="metadata" playsinline src="video/magikaruta-expert-interview.mp4?v=0.25.2"></video>
+      <figcaption>上級者のみなさんのインタビュー（4分12秒、音が出ます）</figcaption>
+    </figure>
+    <p class="about-end"><a class="btn-primary about-cta app-link" href="index.html">アプリで遊ぶ</a></p>
+  </section>
+</article>
+
+<!-- ======================= ひらがな ======================= -->
+<article class="about" data-lang="hira" lang="ja" hidden>
+  <section class="about-hero">
+    <p class="about-kicker">トランプと スマートフォンで あそべる、おとの かるた</p>
+    <h1 class="about-title">まじかるた</h1>
+    <p class="about-lead">「ピン」という おとを かぞえて、その かずの トランプを、だれよりも はやく とろう。</p>
+    <p><a class="btn-primary about-cta app-link" href="index.html">アプリで あそぶ</a></p>
+  </section>
+
+  <section class="about-sec">
+    <h2>まじかるたって どんな あそび？</h2>
+    <p>まじかるたは、アプリが ならす 「ピン」という おとを かぞえて、その かずの トランプを とりあう あそびです。なった かずと おなじ かずの トランプに さきに さわった ひとが、その トランプを とります。</p>
+    <p>うたを おぼえなくても、じが よめなくても だいじょうぶです。こどもも おとなも、おなじ スタートから あそべます。</p>
+    <ul class="about-needs">
+      <li><b>よういする もの</b>トランプの A〜Q（1〜12）の 12まいと、スマートフォンか タブレット。からふだ ありで あそぶ ときは、K（13）を いれた 13まい</li>
+      <li><b>あそぶ ひと</b>2にんから 4にんまで</li>
+      <li><b>かかる じかん</b>1かい だいたい 10ぷん</li>
+    </ul>
+  </section>
+
+  <section class="about-sec">
+    <h2>あそびかた</h2>
+    <figure class="about-video">
+      <video controls preload="metadata" playsinline src="video/magikaruta-rules.mp4?v=0.25.2"></video>
+      <figcaption>ルールの どうが（3ぷん、おとが でるよ）</figcaption>
+    </figure>
+  </section>
+
+  <section class="about-sec">
+    <h2>じょうずに なる こつ</h2>
+    <dl class="about-tips">
+      <dt>さいごの おとの まえに こたえが わかる ことが ある</dt>
+      <dd>たとえば、11の トランプが もう とられて いて、12の トランプが まだ のこって いる ときは、11かい なったら、こたえは 12だと わかります。さいごの おとを またずに とりに いけます。</dd>
+      <dt>かこいて</dt>
+      <dd>こたえに なりそうな トランプを、てで かこって まもります。</dd>
+      <dt>わたりて</dt>
+      <dd>こたえに なりそうな トランプに、じゅんばんに てを うごかして いきます。</dd>
+    </dl>
+  </section>
+
+  <section class="about-sec">
+    <h2>かるたの とても つよい ひとたちも あそんだよ</h2>
+    <p>2026ねん 12がつ 6にちに、かるたの とても つよい ひとたちに、まじかるたで あそんで もらいました。「みて いて もりあがれる」「もじも つかわないので、2、3さいぐらいから できるんじゃない？」と はなして くれました。</p>
+    <figure class="about-video">
+      <video controls preload="metadata" playsinline src="video/magikaruta-play-highlights.mp4?v=0.25.2"></video>
+      <figcaption>たいせんの どうが（59びょう、おとが でるよ）</figcaption>
+    </figure>
+    <figure class="about-video">
+      <video controls preload="metadata" playsinline src="video/magikaruta-expert-interview.mp4?v=0.25.2"></video>
+      <figcaption>インタビューの どうが（4ぷん 12びょう、おとが でるよ）</figcaption>
+    </figure>
+    <p class="about-end"><a class="btn-primary about-cta app-link" href="index.html">アプリで あそぶ</a></p>
+  </section>
+</article>
+
+<!-- ======================= English ======================= -->
+<article class="about" data-lang="en" lang="en" hidden>
+  <section class="about-hero">
+    <p class="about-kicker">Competitive karuta with beeps and playing cards</p>
+    <h1 class="about-title">MagiKaruta</h1>
+    <p class="about-lead">Count the beeps, then grab the card with that number before anyone else.</p>
+    <p><a class="btn-primary about-cta app-link" href="index.html">Play now</a></p>
+  </section>
+
+  <section class="about-sec">
+    <h2>What is MagiKaruta?</h2>
+    <p>MagiKaruta is a card game based on competitive karuta, the Japanese card game in which players race to grab the card that matches a poem being read aloud. In MagiKaruta, players count the beeps that an app plays in place of the reader, and race to grab the playing card with that number. The first player to touch it takes it.</p>
+    <p>You don't need to memorize classical Japanese poems, and you don't need to read Japanese. Children and adults start on equal footing.</p>
+    <ul class="about-needs">
+      <li><b>You need</b>12 playing cards, A to Q (1 to 12), and a smartphone or tablet. For the Dead card rules, add the K (13) for 13 cards</li>
+      <li><b>Players</b>2 to 4</li>
+      <li><b>Time</b>about 10 minutes per game</li>
+    </ul>
+  </section>
+
+  <section class="about-sec">
+    <h2>How to play</h2>
+    <figure class="about-video">
+      <video controls preload="metadata" playsinline src="video/magikaruta-rules.mp4?v=0.25.2"></video>
+      <figcaption>Rules video (3 min, with sound, narration in Japanese)</figcaption>
+    </figure>
+  </section>
+
+  <section class="about-sec">
+    <h2>Tips for getting better</h2>
+    <p>Techniques from competitive karuta work in MagiKaruta too.</p>
+    <dl class="about-tips">
+      <dt>You can sometimes know the answer before the last beep</dt>
+      <dd>Say the 11 has already been taken and the 12 is still on the table. After the eleventh beep, the answer must be 12, so you can go for it without waiting for the last beep. This is like the "kimariji" in competitive karuta: the point in a poem where you can tell which card it is.</dd>
+      <dt>Kakoi-te (guarding)</dt>
+      <dd>Cover the cards that might be the answer with your hand, so your opponent can't reach them easily.</dd>
+      <dt>Watari-te (sweeping across)</dt>
+      <dd>Move your hand across the candidate cards one by one as the beeps go on.</dd>
+    </dl>
+  </section>
+
+  <section class="about-sec">
+    <h2>Expert karuta players tried it</h2>
+    <p>On December 6, 2026, expert competitive karuta players tried MagiKaruta. They said that it is exciting to watch, and that because it uses no written characters, children could probably play from around the age of two or three. One player added that everyone starts from the same line, because nobody has to memorize the hundred poems.</p>
+    <figure class="about-video">
+      <video controls preload="metadata" playsinline src="video/magikaruta-play-highlights.mp4?v=0.25.2"></video>
+      <figcaption>Expert players in action (59 s, with sound, captions in Japanese)</figcaption>
+    </figure>
+    <figure class="about-video">
+      <video controls preload="metadata" playsinline src="video/magikaruta-expert-interview.mp4?v=0.25.2"></video>
+      <figcaption>Interviews with expert players (4 min 12 s, with sound, in Japanese with Japanese subtitles)</figcaption>
+    </figure>
+    <p class="about-end"><a class="btn-primary about-cta app-link" href="index.html">Play now</a></p>
+  </section>
+</article>
+
+<footer class="about-foot">
+  <span id="version" class="version">v0.24.0</span>
+</footer>
+
+<script type="module" src="js/about.js?v=0.25.2"></script>
+</body>
+</html>

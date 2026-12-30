@@ -10,7 +10,7 @@
 // 保存領域の名前。同じ unryu.org の下で動く元のアプリ（https://unryu.org/magikaruta-reader/ ）の保存領域
 // （名前は majikaruta-reader- で始まる）と同じ保存の場所を共有するので、重ならない名前にする（v0.8.0）。
 // バージョンの数字は tools/stamp_version.mjs が js/config.js の APP_VERSION から書き込む。
-const CACHE = "magikaruta-v0.23.0";
+const CACHE = "magikaruta-v0.25.2";
 const FILES = [
   "./",
   "index.html",
@@ -23,6 +23,10 @@ const FILES = [
   "js/ui.js",
   "js/storage.js",
   "js/app.js",
+  // 紹介のページ（v0.24.0）。映像は写さない（下の fetch の処理を参照）。
+  "about.html",
+  "css/about.css",
+  "js/about.js",
 ];
 
 self.addEventListener("install", (event) => {

@@ -11,12 +11,14 @@ import { RULES } from "../js/config.js";
 
 const placeholders = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
-test("日本語と英語の辞書で、鍵の集合が一致する（訳し漏れが無い）", () => {
-  assert.deepEqual(LANGS, ["ja", "en"]);
+test("日本語、ひらがな、英語の辞書で、鍵の集合が一致する（訳し漏れが無い）", () => {
+  assert.deepEqual(LANGS, ["ja", "hira", "en"]);
   const ja = Object.keys(DICT.ja).sort();
-  const en = Object.keys(DICT.en).sort();
-  assert.deepEqual(en.filter((k) => !ja.includes(k)), [], "英語にだけある鍵");
-  assert.deepEqual(ja.filter((k) => !en.includes(k)), [], "英語に無い鍵（訳し漏れ）");
+  for (const lang of ["hira", "en"]) {
+    const other = Object.keys(DICT[lang]).sort();
+    assert.deepEqual(other.filter((k) => !ja.includes(k)), [], `${lang} にだけある鍵`);
+    assert.deepEqual(ja.filter((k) => !other.includes(k)), [], `${lang} に無い鍵（訳し漏れ）`);
+  }
 });
 
 test("どの文言も空でなく、差し込む値の名前が日本語と英語でそろっている", () => {
@@ -26,7 +28,28 @@ test("どの文言も空でなく、差し込む値の名前が日本語と英�
       assert.ok(DICT[lang][key].trim().length > 0, `${lang}:${key} が空`);
     }
     assert.deepEqual(placeholders(DICT.en[key]), placeholders(DICT.ja[key]), `${key} の {…} が食い違う`);
+    assert.deepEqual(placeholders(DICT.hira[key]), placeholders(DICT.ja[key]), `hira:${key} の {…} が食い違う`);
   }
+});
+
+// ひらがなのモード（v0.24.0）は、ひらがなとカタカナだけで書く。漢字が1字でも混ざっていたら失敗する。
+const KANJI = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u3005]/u;
+test("ひらがなの辞書に、漢字が混ざっていない", () => {
+  for (const [key, text] of Object.entries(DICT.hira)) {
+    assert.doesNotMatch(text, KANJI, `hira:${key}`);
+  }
+});
+
+test("紹介のページ（about.html）に3つの言語の本文があり、ひらがなの本文に漢字が混ざっていない", () => {
+  const html = readFileSync(new URL("../about.html", import.meta.url), "utf8");
+  for (const lang of LANGS) {
+    assert.match(html, new RegExp(`<article class="about" data-lang="${lang}"`), `article ${lang}`);
+  }
+  const hira = html.split('<article class="about" data-lang="hira"')[1].split("</article>")[0];
+  const text = hira.replace(/<[^>]+>/g, " ");
+  assert.doesNotMatch(text, KANJI, "ひらがなの本文に漢字がある");
+  const en = html.split('<article class="about" data-lang="en"')[1].split("</article>")[0].replace(/<[^>]+>/g, " ");
+  assert.doesNotMatch(en, /[぀-ヿ㐀-鿿]/u, "英語の本文に日本語の文字がある");
 });
 
 test("英語の辞書に、日本語の文字が残っていない", () => {
@@ -84,6 +107,8 @@ test("normalizeLang と langFromNavigator", () => {
   assert.equal(normalizeLang("fr"), null);
   assert.equal(normalizeLang(""), null);
   assert.equal(normalizeLang(null), null);
+  assert.equal(normalizeLang("hira"), "hira");
+  assert.equal(normalizeLang("ja-Hira"), "hira");
   assert.equal(langFromNavigator("ja-JP"), "ja");
   assert.equal(langFromNavigator("ja"), "ja");
   assert.equal(langFromNavigator("en-US"), "en");
@@ -103,4 +128,8 @@ test("resolveLang は ?lang=、保存した選択、端末の言語の順に決�
   assert.equal(resolveLang({ query: "", stored: null, navLang: "ja-JP" }), "ja");
   assert.equal(resolveLang({ query: "", stored: "garbage", navLang: "de-DE" }), "en");
   assert.equal(resolveLang({}), "en");
+  // ひらがなは、?lang=hira か保存した選択のときだけ使い、端末の言語からは選ばない（v0.24.0）
+  assert.equal(resolveLang({ query: "?lang=hira", stored: "en", navLang: "en-US" }), "hira");
+  assert.equal(resolveLang({ query: "", stored: "hira", navLang: "ja-JP" }), "hira");
+  assert.equal(langFromNavigator("ja-JP"), "ja");
 });

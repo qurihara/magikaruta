@@ -12,18 +12,18 @@
 import {
   APP_VERSION, T_LEVELS, RULES, AFTER_READ_SEC, REVEAL_HOLD_MS, REVEAL_SHOW_MS, KIND_DEFS,
   DEFAULT_PUBLIC_SETTINGS,
-} from "./config.js?v=0.23.0";
+} from "./config.js?v=0.25.2";
 import {
   normalizePublicSettings, ruleOf, ruleName, ruleSummary, buildReadingOrder, drawPrepGapSec, glowSpecFor, ctxToPerf, formatT, speedWord,
   kindLabel, cardFace, cardLabel, buildHistoryView,
-} from "./core.js?v=0.23.0";
-import { translate, resolveLang, normalizeLang } from "./i18n.js?v=0.23.0";
-import { unlockAudio, audioState, setVolume, scheduleRead, stopAll, playSoundCheck } from "./audio.js?v=0.23.0";
-import { createFlasher } from "./flash.js?v=0.23.0";
-import * as store from "./storage.js?v=0.23.0";
+} from "./core.js?v=0.25.2";
+import { translate, resolveLang, normalizeLang, htmlLangOf } from "./i18n.js?v=0.25.2";
+import { unlockAudio, audioState, setVolume, scheduleRead, stopAll, playSoundCheck } from "./audio.js?v=0.25.2";
+import { createFlasher } from "./flash.js?v=0.25.2";
+import * as store from "./storage.js?v=0.25.2";
 import {
   $, openDialog, closeDialog, wireDialogs, anyDialogOpen, setupHold, keepScreenOn, registerOffline, isApple,
-} from "./ui.js?v=0.23.0";
+} from "./ui.js?v=0.25.2";
 
 // --------------------------
 // 状態（ゲームは保存しない。設定だけを保存する）
@@ -415,7 +415,9 @@ function setupControls() {
 
 // HTML の印（data-i18n、data-i18n-html、data-i18n-attr）のある要素の文言を、いまの言語で差し替える。
 function applyI18n() {
-  document.documentElement.lang = lang;
+  document.documentElement.lang = htmlLangOf(lang);
+  // ひらがなのモードでは、言葉の途中で改行しないように CSS で切り替える（v0.24.0）。
+  document.documentElement.dataset.mode = lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = T(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = T(el.dataset.i18nHtml); });
   document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
@@ -425,6 +427,8 @@ function applyI18n() {
     });
   });
   document.querySelectorAll(".lang-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  // 紹介のページへのリンクに、いまの言語を付ける（v0.24.0）。紹介のページは、この値で同じ言語の本文を出す。
+  document.querySelectorAll(".about-link").forEach((a) => a.setAttribute("href", `about.html?lang=${lang}`));
 }
 
 // 言語を切り替える。辞書の文言を差し替え、JavaScript で組み立てる部分（札、履歴、状態の文、設定の選択肢）も描き直す。

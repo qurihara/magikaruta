@@ -1,0 +1,72 @@
+/* ==========================
+   about.css
+   ==========================
+   紹介のページ（about.html）の見た目（v0.24.0）。色と書体は css/style.css の変数を使う。
+   ========================== */
+
+.about-page { padding: 0 16px calc(24px + env(safe-area-inset-bottom)); }
+.about-top {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  max-width: 44rem; margin: 0 auto; padding: calc(10px + env(safe-area-inset-top)) 0 10px;
+  background: var(--paper);
+}
+.about-back { color: var(--tokiwa); font-weight: 700; text-underline-offset: .2em; }
+.about { position: relative; max-width: 44rem; margin: 0 auto; }
+
+.about-hero { text-align: center; padding: 2.2rem 0 1.4rem; }
+.about-kicker { margin: 0; color: var(--ink-soft); letter-spacing: .08em; font-size: .95rem; }
+.about-title {
+  margin: .3rem 0 0;
+  font-family: var(--mincho); font-weight: 800;
+  font-size: clamp(2.6rem, 13vw, 4.4rem); line-height: 1.1; letter-spacing: .08em;
+}
+.about-lead { margin: 1rem auto 1.4rem; max-width: 28rem; font-size: 1.05rem; }
+.about-cta {
+  display: inline-block; text-decoration: none;
+  font-size: 1.1rem; padding: .8em 1.8em; border-radius: 999px; box-shadow: var(--shadow);
+}
+
+.about-sec {
+  margin: 1.2rem 0; padding: 1.2rem 1.2rem 1rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+}
+.about-sec h2 {
+  margin: 0 0 .7rem; font-family: var(--mincho); font-weight: 800;
+  font-size: 1.35rem; line-height: 1.4; letter-spacing: .04em;
+}
+.about-sec p { margin: .6rem 0; }
+.about ruby rt { font-size: .55em; color: var(--ink-soft); }
+
+.about-needs { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.about-needs li { display: grid; grid-template-columns: 6.6em 1fr; gap: .5em; }
+.about-needs b { color: var(--tokiwa); }
+
+.about-steps { margin: .4rem 0; padding-left: 1.4em; }
+.about-steps li { margin: .45rem 0; }
+.about-tip { padding: .6rem .8rem; border-left: 4px solid var(--gold); background: color-mix(in srgb, var(--gold) 8%, transparent); border-radius: 0 6px 6px 0; }
+
+.about-tips { margin: .6rem 0; }
+.about-tips dt { font-weight: 700; color: var(--shu); margin-top: .8rem; }
+.about-tips dd { margin: .2rem 0 0; }
+
+.about-video { margin: 1rem 0 .4rem; }
+.about-video video { display: block; width: 100%; height: auto; border-radius: 8px; background: #111; }
+.about-video figcaption { margin-top: .35rem; font-size: .85rem; color: var(--ink-soft); }
+
+
+/* 最後の「アプリで遊ぶ」のボタン。 */
+.about-end { margin-top: 1.2rem; text-align: center; }
+
+.about-foot { max-width: 44rem; margin: 1.4rem auto 0; text-align: right; }
+
+/* 日本語の見出しと冒頭の文は、文節の切れ目で改行し、行の長さをそろえる（対応していないブラウザでは、ふつうに改行する）。 */
+.about[data-lang="ja"] :is(h2, .about-kicker, .about-lead) { word-break: auto-phrase; text-wrap: balance; }
+.about :is(h2, .about-kicker) { text-wrap: balance; }
+
+/* ひらがなの本文は、言葉の区切りの空白でだけ改行する。 */
+.about[data-lang="hira"] { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 英語の本文は字間を詰める。 */
+.about:lang(en) .about-kicker, .about:lang(en) .about-title { letter-spacing: .02em; }
+.about:lang(en) .about-needs li { grid-template-columns: 5.5em 1fr; }
