@@ -7,9 +7,9 @@
 // 選んだ言語はアプリと同じ場所に保存するので、紹介のページで選んだ言語のまま、アプリを開ける。
 // ==========================
 
-import { resolveLang, normalizeLang, htmlLangOf } from "./i18n.js?v=0.25.3";
-import { loadLang, saveLang } from "./storage.js?v=0.25.3";
-import { APP_VERSION } from "./config.js?v=0.25.3";
+import { resolveLang, normalizeLang, htmlLangOf } from "./i18n.js?v=0.26.0";
+import { loadLang, saveLang } from "./storage.js?v=0.26.0";
+import { APP_VERSION } from "./config.js?v=0.26.0";
 
 const TITLES = { ja: "まじかるたについて", hira: "まじかるたって なに？", en: "About MagiKaruta" };
 
