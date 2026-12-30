@@ -64,6 +64,7 @@
 .match-item summary { padding: .7rem .2rem; cursor: pointer; }
 .match-item summary b { margin-right: .6em; }
 .match-item .match-length { display: inline-block; margin-left: .6em; color: var(--ink-soft); font-size: .92rem; }
+.match-item .match-item-note { margin: 0 .2rem .7rem; font-size: .92rem; }
 .match-item video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 0 0 .8rem; border-radius: 8px; background: #111; }
 
 /* 最後の「アプリで遊ぶ」のボタン。 */

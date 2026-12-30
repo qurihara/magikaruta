@@ -59,7 +59,7 @@ test("試合映像アーカイブの一覧に、12試合が1回ずつあり、�
     assert.equal(list.length, 4, lang);
     assert.deepEqual(list.flatMap((g) => g.matches.map((m) => m.no)), Array.from({ length: 12 }, (_, i) => i + 1), lang);
   }
-  const shown = (lang) => matchList(lang).flatMap((g) => [g.title, g.interval, ...g.matches.flatMap((m) => [m.title, m.blanks, m.length])]).join(" ");
+  const shown = (lang) => matchList(lang).flatMap((g) => [g.title, g.interval, ...g.matches.flatMap((m) => [m.title, m.blanks, m.length, m.note])]).join(" ");
   assert.doesNotMatch(shown("hira"), KANJI, "ひらがなの一覧に漢字がある");
   assert.doesNotMatch(shown("en"), /[぀-ヿ㐀-鿿]/u, "英語の一覧に日本語の文字がある");
 });

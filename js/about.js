@@ -7,10 +7,10 @@
 // 選んだ言語はアプリと同じ場所に保存するので、紹介のページで選んだ言語のまま、アプリを開ける。
 // ==========================
 
-import { resolveLang, normalizeLang, htmlLangOf } from "./i18n.js?v=0.28.0";
-import { loadLang, saveLang } from "./storage.js?v=0.28.0";
-import { APP_VERSION } from "./config.js?v=0.28.0";
-import { matchList } from "./matches.js?v=0.28.0";
+import { resolveLang, normalizeLang, htmlLangOf } from "./i18n.js?v=0.28.1";
+import { loadLang, saveLang } from "./storage.js?v=0.28.1";
+import { APP_VERSION } from "./config.js?v=0.28.1";
+import { matchList } from "./matches.js?v=0.28.1";
 
 const TITLES = { ja: "まじかるたについて", hira: "まじかるたって なに？", en: "About MagiKaruta" };
 
@@ -58,6 +58,7 @@ function buildMatchArchive(box) {
       const s = el("summary");
       s.append(el("b", "", m.title), " ", el("span", "", m.blanks), " ", el("span", "match-length", m.length));
       d.append(s);
+      if (m.note) d.append(el("p", "match-item-note", m.note));
       d.addEventListener("toggle", () => {
         let v = d.querySelector("video");
         if (!d.open) { if (v) v.pause(); return; }

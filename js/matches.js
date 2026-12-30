@@ -30,6 +30,15 @@ export const MATCH_GROUPS = [
   { players: ["kumehara", "takehana"], interval: 0.2, matches: [[10, 3, 237], [11, 0, 200], [12, 3, 249]] },
 ];
 
+// 試合ごとの注記。試合を開いたときに、映像の上に出す。
+const NOTES = {
+  1: {
+    ja: "この試合は、♠2 が場に無いまま、6枚対5枚で始まっています。",
+    hira: "この しあいは、♠2 が ばに ない まま、6まい と 5まいで はじまって います。",
+    en: "This match starts with 6 cards against 5: the 2 of spades is not on the table.",
+  },
+};
+
 const TEXT = {
   ja: {
     vs: (a, b) => `${a} 対 ${b}`,
@@ -68,6 +77,7 @@ export function matchList(lang) {
       blanks: t.blanks(blanks),
       length: t.length(Math.floor(sec / 60), sec % 60),
       url: matchVideoUrl(no),
+      note: NOTES[no]?.[key] ?? "",
     })),
   }));
 }
