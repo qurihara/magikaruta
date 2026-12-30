@@ -53,6 +53,17 @@ test("紹介のページ（about.html）に3つの言語の本文があり、ひ
   assert.doesNotMatch(en, /[぀-ヿ㐀-鿿]/u, "英語の本文に日本語の文字がある");
 });
 
+test("試合映像アーカイブのページ（match-archive.html）に3つの言語の本文があり、紹介のページとアプリからはリンクしていない", () => {
+  const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
+  const html = read("match-archive.html");
+  for (const lang of LANGS) assert.match(html, new RegExp(`<article class="about" data-lang="${lang}"`), `article ${lang}`);
+  const hira = html.split('<article class="about" data-lang="hira"')[1].split("</article>")[0].replace(/<[^>]+>/g, " ");
+  assert.doesNotMatch(hira, KANJI, "ひらがなの本文に漢字がある");
+  const en = html.split('<article class="about" data-lang="en"')[1].split("</article>")[0].replace(/<[^>]+>/g, " ");
+  assert.doesNotMatch(en, /[぀-ヿ㐀-鿿]/u, "英語の本文に日本語の文字がある");
+  for (const f of ["about.html", "index.html", "js/i18n.js", "js/app.js"]) assert.doesNotMatch(read(f), /match-archive/, `${f} からのリンクがある`);
+});
+
 test("試合映像アーカイブの一覧に、12試合が1回ずつあり、ひらがなと英語の表示に別の言語の文字が混ざっていない", () => {
   for (const lang of LANGS) {
     const list = matchList(lang);

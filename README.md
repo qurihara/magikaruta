@@ -13,7 +13,7 @@
 
 ## 紹介のページ
 
-まじかるたの紹介のページ（https://unryu.org/magikaruta/about.html ）は、まじかるたとは、ルール紹介の映像、上達のこつ、上級者のインタビューの映像、上級者の12試合の映像（試合映像アーカイブ）を、日本語、ひらがな、英語の3つで載せています。
+まじかるたの紹介のページ（https://unryu.org/magikaruta/about.html ）は、まじかるたとは、ルール紹介の映像、上達のこつ、上級者のインタビューの映像を、日本語、ひらがな、英語の3つで載せています。
 本文は about.html に3つの言語で直接書いてあり、js/about.js が、アプリと同じ決め方（?lang=、保存した選択、端末の言語）でどれを見せるかを決めます。
 
 ## English
@@ -150,13 +150,15 @@ GitHub Pages が、このリポジトリの main の枝の最上位のフォル�
 - `video/magikaruta-rules.mp4`、`video/magikaruta-rules-en.mp4`：ルール紹介の映像（日本語、英語。背景音楽："Mining by Moonlight" Kevin MacLeod、CC BY 4.0）
 - `video/magikaruta-play-highlights.mp4`：上級者の対戦の映像（2026年12月6日に撮影。背景音楽："Hustle" Kevin MacLeod、CC BY 4.0）
 - `video/magikaruta-expert-interview.mp4`：上級者のインタビューの映像（2026年12月6日に撮影。背景音楽："Carefree" Kevin MacLeod、CC BY 4.0）
-- `js/matches.js`：紹介のページの「試合映像アーカイブ」の一覧（対戦の組み合わせ、空札の枚数、長さ、映像の URL）。映像は別のリポジトリ（https://github.com/qurihara/magikaruta-match-archive ）に置く
+- `match-archive.html`、`js/match-archive.js`：上級者の12試合の映像を見られる「試合映像アーカイブ」のページ。紹介のページとアプリからはリンクしていない
+- `js/matches.js`：「試合映像アーカイブ」の一覧（対戦の組み合わせ、空札の枚数、長さ、映像の URL）。映像は別のリポジトリ（https://github.com/qurihara/magikaruta-match-archive ）に置く
 - `docs/ja-text.md`：画面に出る日本語の文言の一覧（校閲用。どの場面でどう使っているかの説明つき）
 - `tools/stamp_version.mjs`：バージョンの数字を読み込みの URL などに書き込むスクリプト
 - `test/core.test.js`、`test/history.test.js`、`test/i18n.test.js`：検査（`history.test.js` は読まれた札の履歴の組み立て、`i18n.test.js` は辞書と言語の決め方）
 
 ## 変更履歴
 
+- v0.29.0（2026-12-30）：「試合映像アーカイブ」を、紹介のページ（about.html）から別のページ（match-archive.html）に移した。紹介のページとアプリからはリンクしていない。
 - v0.28.1（2026-12-30）：紹介のページの「試合映像アーカイブ」の第1試合に、♠2 が場に無いまま、6枚対5枚で始まっているという注記を、3つの言語で足した。
 - v0.28.0（2026-12-30）：紹介のページ（about.html）に、上級者の12試合を最初から最後まで見られる「試合映像アーカイブ」のコーナーを、日本語、ひらがな、英語の3つの言語で足した。対戦の組み合わせごとに3試合ずつ並べ、試合を選ぶと映像が開く。映像は、別のリポジトリ qurihara/magikaruta-match-archive から配信する。1つの映像を再生すると、ほかの映像が止まるようにした。
 - v0.27.0（2026-12-30）：ルール紹介の映像の英語のバージョン（video/magikaruta-rules-en.mp4、3分11秒）を足し、紹介のページとアプリの英語の画面から開けるようにした。

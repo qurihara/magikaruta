@@ -26,6 +26,9 @@ const targets = [
   ["about.html", (s) => s
     .replace(/\b(src|href)="((?:\.\/)?(?:[\w-]+\/)*[\w-]+\.(?:js|css))(\?v=[^"]*)?"/g, (_, attr, f) => `${attr}="${f}?v=${V}"`)
     .replace(/\b(src)="((?:img|video)\/[\w-]+\.(?:jpg|png|mp4))(\?v=[^"]*)?"/g, (_, attr, f) => `${attr}="${f}?v=${V}"`)],
+  // match-archive.html（試合映像アーカイブのページ、v0.29.0）。
+  ["match-archive.html", (s) => s
+    .replace(/\b(src|href)="((?:\.\/)?(?:[\w-]+\/)*[\w-]+\.(?:js|css))(\?v=[^"]*)?"/g, (_, attr, f) => `${attr}="${f}?v=${V}"`)],
   // sw.js の保存領域の名前。
   ["sw.js", (s) => s.replace(/const CACHE = "magikaruta-v[^"]*";/, `const CACHE = "magikaruta-v${V}";`)],
   // package.json の version。

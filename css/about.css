@@ -31,7 +31,7 @@
   margin: 1.2rem 0; padding: 1.2rem 1.2rem 1rem;
   background: var(--card); border: 1px solid var(--line); border-radius: 12px;
 }
-.about-sec h2 {
+.about-sec :is(h2, .match-title) {
   margin: 0 0 .7rem; font-family: var(--mincho); font-weight: 800;
   font-size: 1.35rem; line-height: 1.4; letter-spacing: .04em;
 }
@@ -54,7 +54,7 @@
 .about-video video { display: block; width: 100%; height: auto; border-radius: 8px; background: #111; }
 .about-video figcaption { margin-top: .35rem; font-size: .85rem; color: var(--ink-soft); }
 
-/* 試合映像アーカイブ（v0.28.0）。 */
+/* 試合映像アーカイブ（match-archive.html、v0.28.0）。 */
 .match-note { font-size: .88rem; color: var(--ink-soft); }
 .match-group { margin-top: 1.2rem; }
 .match-group h3 { margin: 0 0 .4rem; font-size: 1.05rem; line-height: 1.5; color: var(--tokiwa); }
