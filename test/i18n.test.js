@@ -8,6 +8,7 @@ import {
 import { RULE_KEYS, KIND_DEFS, T_LEVELS } from "../js/config.js";
 import { ruleName, ruleSummary, cardLabel, buildHistoryView, roundT } from "../js/core.js";
 import { RULES } from "../js/config.js";
+import { matchList } from "../js/matches.js";
 
 const placeholders = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
@@ -50,6 +51,17 @@ test("紹介のページ（about.html）に3つの言語の本文があり、ひ
   assert.doesNotMatch(text, KANJI, "ひらがなの本文に漢字がある");
   const en = html.split('<article class="about" data-lang="en"')[1].split("</article>")[0].replace(/<[^>]+>/g, " ");
   assert.doesNotMatch(en, /[぀-ヿ㐀-鿿]/u, "英語の本文に日本語の文字がある");
+});
+
+test("試合映像アーカイブの一覧に、12試合が1回ずつあり、ひらがなと英語の表示に別の言語の文字が混ざっていない", () => {
+  for (const lang of LANGS) {
+    const list = matchList(lang);
+    assert.equal(list.length, 4, lang);
+    assert.deepEqual(list.flatMap((g) => g.matches.map((m) => m.no)), Array.from({ length: 12 }, (_, i) => i + 1), lang);
+  }
+  const shown = (lang) => matchList(lang).flatMap((g) => [g.title, g.interval, ...g.matches.flatMap((m) => [m.title, m.blanks, m.length])]).join(" ");
+  assert.doesNotMatch(shown("hira"), KANJI, "ひらがなの一覧に漢字がある");
+  assert.doesNotMatch(shown("en"), /[぀-ヿ㐀-鿿]/u, "英語の一覧に日本語の文字がある");
 });
 
 test("英語の辞書に、日本語の文字が残っていない", () => {

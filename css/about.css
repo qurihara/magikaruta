@@ -54,6 +54,17 @@
 .about-video video { display: block; width: 100%; height: auto; border-radius: 8px; background: #111; }
 .about-video figcaption { margin-top: .35rem; font-size: .85rem; color: var(--ink-soft); }
 
+/* 試合映像アーカイブ（v0.28.0）。 */
+.match-note { font-size: .88rem; color: var(--ink-soft); }
+.match-group { margin-top: 1.2rem; }
+.match-group h3 { margin: 0 0 .4rem; font-size: 1.05rem; line-height: 1.5; color: var(--tokiwa); }
+.match-group h3 small { display: inline-block; font-size: .82rem; font-weight: 400; color: var(--ink-soft); }
+.match-item { border-top: 1px solid var(--line); }
+.match-item:last-child { border-bottom: 1px solid var(--line); }
+.match-item summary { padding: .7rem .2rem; cursor: pointer; }
+.match-item summary b { margin-right: .6em; }
+.match-item .match-length { display: inline-block; margin-left: .6em; color: var(--ink-soft); font-size: .92rem; }
+.match-item video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 0 0 .8rem; border-radius: 8px; background: #111; }
 
 /* 最後の「アプリで遊ぶ」のボタン。 */
 .about-end { margin-top: 1.2rem; text-align: center; }

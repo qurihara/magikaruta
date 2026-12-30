@@ -13,7 +13,7 @@
 
 ## 紹介のページ
 
-まじかるたの紹介のページ（https://unryu.org/magikaruta/about.html ）は、まじかるたとは、ルール紹介の映像、上達のこつ、上級者のインタビューの映像を、日本語、ひらがな、英語の3つで載せています。
+まじかるたの紹介のページ（https://unryu.org/magikaruta/about.html ）は、まじかるたとは、ルール紹介の映像、上達のこつ、上級者のインタビューの映像、上級者の12試合の映像（試合映像アーカイブ）を、日本語、ひらがな、英語の3つで載せています。
 本文は about.html に3つの言語で直接書いてあり、js/about.js が、アプリと同じ決め方（?lang=、保存した選択、端末の言語）でどれを見せるかを決めます。
 
 ## English
@@ -150,12 +150,14 @@ GitHub Pages が、このリポジトリの main の枝の最上位のフォル�
 - `video/magikaruta-rules.mp4`、`video/magikaruta-rules-en.mp4`：ルール紹介の映像（日本語、英語。背景音楽："Mining by Moonlight" Kevin MacLeod、CC BY 4.0）
 - `video/magikaruta-play-highlights.mp4`：上級者の対戦の映像（2026年12月6日に撮影。背景音楽："Hustle" Kevin MacLeod、CC BY 4.0）
 - `video/magikaruta-expert-interview.mp4`：上級者のインタビューの映像（2026年12月6日に撮影。背景音楽："Carefree" Kevin MacLeod、CC BY 4.0）
+- `js/matches.js`：紹介のページの「試合映像アーカイブ」の一覧（対戦の組み合わせ、空札の枚数、長さ、映像の URL）。映像は別のリポジトリ（https://github.com/qurihara/magikaruta-match-archive ）に置く
 - `docs/ja-text.md`：画面に出る日本語の文言の一覧（校閲用。どの場面でどう使っているかの説明つき）
 - `tools/stamp_version.mjs`：バージョンの数字を読み込みの URL などに書き込むスクリプト
 - `test/core.test.js`、`test/history.test.js`、`test/i18n.test.js`：検査（`history.test.js` は読まれた札の履歴の組み立て、`i18n.test.js` は辞書と言語の決め方）
 
 ## 変更履歴
 
+- v0.28.0（2026-12-30）：紹介のページ（about.html）に、上級者の12試合を最初から最後まで見られる「試合映像アーカイブ」のコーナーを、日本語、ひらがな、英語の3つの言語で足した。対戦の組み合わせごとに3試合ずつ並べ、試合を選ぶと映像が開く。映像は、別のリポジトリ qurihara/magikaruta-match-archive から配信する。1つの映像を再生すると、ほかの映像が止まるようにした。
 - v0.27.0（2026-12-30）：ルール紹介の映像の英語のバージョン（video/magikaruta-rules-en.mp4、3分11秒）を足し、紹介のページとアプリの英語の画面から開けるようにした。
 - v0.26.1（2026-12-30）：紹介のページの上級者の映像の、英語の名前の書き方をそろえた。
 - v0.26.0（2026-12-30）：紹介のページの上級者の対戦の映像とインタビューの映像に、英語の字幕を併記した。対戦の映像で、お手つきではない場面に「お手つき」と表示していた誤りを直した。
@@ -189,8 +191,9 @@ GitHub Pages が、このリポジトリの main の枝の最上位のフォル�
 
 - `video/magikaruta-play-highlights.mp4`（上級者の対戦の映像）
 - `video/magikaruta-expert-interview.mp4`（上級者のインタビューの映像）
+- 試合映像アーカイブの12試合の映像（別のリポジトリ https://github.com/qurihara/magikaruta-match-archive に置いてあるもの）
 
-この2つの映像の背景音楽は、Kevin MacLeod（incompetech.com）の "Hustle" と "Carefree" で、CC BY 4.0（https://creativecommons.org/licenses/by/4.0/ ）で提供されています。
+`video/` の2つの映像の背景音楽は、Kevin MacLeod（incompetech.com）の "Hustle" と "Carefree" で、CC BY 4.0（https://creativecommons.org/licenses/by/4.0/ ）で提供されています。
 
 The programs, the documents and the rules videos (`video/magikaruta-rules.mp4` and `video/magikaruta-rules-en.mp4`) in this repository are released under the MIT License (see LICENSE).
 
@@ -198,5 +201,6 @@ The following videos are NOT covered by the MIT License. They show real players 
 
 - `video/magikaruta-play-highlights.mp4` (expert players in action)
 - `video/magikaruta-expert-interview.mp4` (interviews with expert players)
+- The 12 match videos in the Match Archive (kept in a separate repository, https://github.com/qurihara/magikaruta-match-archive )
 
-The background music of these two videos, "Hustle" and "Carefree" by Kevin MacLeod (incompetech.com), is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/ ).
+The background music of the two videos in `video/`, "Hustle" and "Carefree" by Kevin MacLeod (incompetech.com), is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/ ).
